@@ -91,8 +91,13 @@ Runs on::Runs  cmdb_ci_computer
 Managed by::Manages  cmdb_ci_kubernetes_cluster
 ```
 
-> [!WARNING] Send exactly one hosting parent per VM
-> IRE accepts only one hosting relationship for each VM in a payload. If you send both **Runs on** a node and **Hosted on** a cluster for the same VM, IRE rejects it with `MULTIPLE_DEPENDENCIES`. My collector picks the parent from the VM's state: a running VM gets **Runs on** the node it runs on; a stopped VM gets **Hosted on** its cluster. When the VM starts, the next run moves it to its node.
+> [!WARNING] Every VM needs exactly one parent
+> In ServiceNow a VM can't exist on its own: like a mailing address, it must name the one place it lives, its *parent* CI. Send a VM with no parent and IRE rejects it (`MISSING_DEPENDENCY`); send two and IRE rejects it too (`MULTIPLE_DEPENDENCIES`). With Harvester, which parent to send depends on the VM's state:
+>
+> - **Running VM:** `sqlfci-n1` runs on node `gr6-1`, so its parent is `gr6-1` (**Runs on**).
+> - **Stopped VM:** `hana-prod` isn't on any node, because KubeVirt picks a node only when a VM starts. Its parent is its cluster, `harvester-ai` (**Hosted on**, the custom rule above).
+>
+> When `hana-prod` starts, the next collector run moves its parent from the cluster to the node it landed on.
 
 ### Step 3: Read the VMs through Rancher
 
