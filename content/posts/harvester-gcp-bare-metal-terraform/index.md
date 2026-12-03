@@ -25,6 +25,14 @@ images: ["og.jpg"]
 - **Biggest trap:** on GCE metal every Hyperdisk is a namespace of one NVMe controller, numbered by attach order.
   Matching disks by name or glob formatted the wrong disks during testing; matching by WWN fixed it.
 
+> [!IMPORTANT] Update, 2026-12-03
+> I rebuilt the cluster from a fresh clone of the repo with the openSUSE Leap bootstrap: `kexec` to three Ready
+> nodes in 25 minutes, stage 2 (98 resources) in one apply, and in-guest live migration again on all three storage
+> options (Longhorn 11 s and NetApp Volumes 8 s across regions, Hyperdisk 4 s within a zone, 1% ping loss each).
+> openSUSE needed two script fixes, both in the repo: its btrfs root makes `findmnt` report subvolumes (use
+> `findmnt -v`), and its guest agent logs startup scripts only to the journal, so the script now copies its output
+> to the serial console. `terraform destroy` of both stages removed everything.
+
 In November I installed Harvester on Google Cloud bare metal by hand, using the same Ubuntu → `kexec` trick that
 works on [Vultr](/posts/suse-virtualization-vultr-bare-metal-ai-factory-a16/) and that
 [AWS](/posts/harvester-aws-ec2-longhorn-v2-fsx-ontap/) forces on you for different reasons. It worked, but it took an
