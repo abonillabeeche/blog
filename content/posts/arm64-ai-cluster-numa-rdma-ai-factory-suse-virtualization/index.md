@@ -2,7 +2,7 @@
 title: "Building an ARM64 AI cluster by hand on SUSE Virtualization: PCI passthrough, NUMA, RDMA and SUSE AI Factory"
 date: 2026-11-11
 draft: false
-tags: ["suse-virtualization", "harvester", "suse-ai-factory", "rancher", "rdma", "roce", "numa", "bluefield", "nvidia", "arm64", "kubevirt"]
+tags: ["suse-virtualization", "harvester", "suse-ai-factory", "rancher", "rdma", "roce", "numa", "bluefield", "nvidia", "arm64", "kubevirt", "gpu", "pci-passthrough", "vllm", "rke2", "multus", "sles", "ampere", "networking", "ai", "linux", "suse", "virtualization", "kubernetes"]
 summary: "Three VMs with an NVIDIA A2 and a BlueField-2 DPU passed through, pinned to the right NUMA node, provisioned by one cloud-config, joined to Rancher with Multus + Canal, and running a SUSE AI Factory blueprint. Pod-to-pod RDMA goes from 1.25 Gb/s to 24.51 Gb/s once the placement is right."
 images: ["og.jpg"]
 ---

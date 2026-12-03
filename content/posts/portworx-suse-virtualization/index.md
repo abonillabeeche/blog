@@ -2,7 +2,7 @@
 title: "Portworx on SUSE Virtualization: one disk per node, PX-StoreV2 and a Windows golden image"
 date: 2026-10-16
 draft: false
-tags: ["harvester", "suse-virtualization", "portworx", "storage", "csi", "kubevirt", "windows"]
+tags: ["harvester", "suse-virtualization", "portworx", "storage", "csi", "kubevirt", "windows", "microsoft", "windows-server", "sysprep", "golden-image", "snapshots", "encryption", "prometheus", "grafana", "observability", "rke2", "live-migration", "suse", "virtualization", "kubernetes"]
 summary: "Installing Portworx Enterprise 3.7.1 on a three-node SUSE Virtualization 1.9 cluster where each node has a single spare SSD: partitioning it for PX-StoreV2 metadata and data, preparing the hosts, and building a Windows Server golden image that live-migrates on Portworx volumes."
 images: ["og.jpg"]
 # canonicalURL: ""

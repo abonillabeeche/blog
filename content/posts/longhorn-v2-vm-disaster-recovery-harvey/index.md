@@ -2,7 +2,7 @@
 title: "Disaster recovery for Longhorn V2 VMs, step by step"
 date: 2026-11-09
 draft: false
-tags: ["harvester", "suse-virtualization", "longhorn", "spdk", "disaster-recovery", "harvey", "kubevirt"]
+tags: ["harvester", "suse-virtualization", "longhorn", "spdk", "disaster-recovery", "harvey", "kubevirt", "backup", "failover", "rto", "s3", "storage", "business-continuity", "suse", "virtualization", "kubernetes"]
 summary: "Step-by-step disaster recovery for SUSE Virtualization VMs on the Longhorn V2 (SPDK) data engine with harvey: protect, planned failover with RPO 0, reprotect, failback and a recovery group, plus the Longhorn 1.13.0 issue to watch for."
 images: ["og.jpg"]
 ---

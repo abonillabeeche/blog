@@ -2,7 +2,7 @@
 title: "Windows golden images on SUSE Virtualization: sysprep answer files explained"
 date: 2026-10-15
 draft: false
-tags: ["harvester", "suse-virtualization", "windows", "sysprep", "cloudbase-init", "kubevirt"]
+tags: ["harvester", "suse-virtualization", "windows", "sysprep", "cloudbase-init", "kubevirt", "microsoft", "windows-server", "golden-image", "virtio", "cloud-init", "terraform", "cdi", "vmware", "suse", "virtualization", "kubernetes"]
 summary: "How to turn a Windows Server ISO into a reusable SUSE Virtualization image with an unattended install, VMDP drivers, Cloudbase-Init and sysprep: which answer file to use, how to build from the UI or kubectl, and how to deploy VMs from the result."
 images: ["og.jpg"]
 # canonicalURL: ""

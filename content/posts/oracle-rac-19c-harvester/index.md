@@ -2,7 +2,7 @@
 title: "Oracle RAC 19c on Harvester: Shared SAN LUNs, Failover, and What to Pin"
 date: 2026-10-27
 draft: false
-tags: ["harvester", "suse-virtualization", "oracle", "rac", "kubevirt", "netapp", "trident", "iscsi", "guest-clustering"]
+tags: ["harvester", "suse-virtualization", "oracle", "rac", "kubevirt", "netapp", "trident", "iscsi", "guest-clustering", "database", "high-availability", "shared-disks", "live-migration", "vmware", "linux", "storage", "suse", "virtualization", "kubernetes"]
 summary: "A two-node Oracle RAC 19c cluster running as Harvester VMs on shared NetApp iSCSI LUNs: how the disks are attached, how udev finds them, how long failover takes after a node is force-stopped, and which installer workarounds come from the Oracle and OS versions rather than from Harvester."
 ---
 

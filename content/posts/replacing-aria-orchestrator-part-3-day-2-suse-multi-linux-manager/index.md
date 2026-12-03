@@ -2,7 +2,7 @@
 title: "Replacing Aria Orchestrator, Part 3: forms, schedules, approved content and workflows with SUSE Multi-Linux Manager"
 date: 2026-11-03
 draft: false
-tags: ["suse-multi-linux-manager", "salt", "content-lifecycle-management", "suse-virtualization", "vmware-migration", "wordpress"]
+tags: ["suse-multi-linux-manager", "salt", "content-lifecycle-management", "suse-virtualization", "vmware-migration", "wordpress", "vmware", "aria-orchestrator", "sles", "linux", "python", "snapshots", "automation", "suse", "virtualization", "kubernetes"]
 summary: "Part 3 of replacing Aria Orchestrator: four day-2 patterns that Aria users rely on, rebuilt in SUSE Multi-Linux Manager. A Salt formula with a web form, a recurring highstate on a system group, dev and prod content snapshots, and an action chain that upgrades an outdated package, reapplies the state and runs a smoke test."
 images: ["og.jpg"]
 ---

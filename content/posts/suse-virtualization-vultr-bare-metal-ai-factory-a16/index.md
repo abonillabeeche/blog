@@ -2,7 +2,7 @@
 title: "SUSE Virtualization on Vultr Bare Metal: An AI Web App on NVIDIA A16 GPUs with SUSE AI Factory"
 date: 2026-11-07
 draft: false
-tags: ["harvester", "suse-virtualization", "vultr", "kube-ovn", "suse-ai-factory", "rancher", "nvidia", "vllm", "portworx"]
+tags: ["harvester", "suse-virtualization", "vultr", "kube-ovn", "suse-ai-factory", "rancher", "nvidia", "vllm", "portworx", "gpu", "a16", "bare-metal", "cloud", "ai", "rke2", "fleet", "live-migration", "failover", "disaster-recovery", "backup", "tailscale", "qwen", "suse", "virtualization", "kubernetes"]
 summary: "Architecture and implementation of a three-node SUSE Virtualization cluster on Vultr bare metal: Kube-OVN overlay networks over the Vultr VPC, Portworx and Longhorn storage, an RKE2 guest cluster with three NVIDIA A16 GPU workers, and a SUSE AI Factory blueprint that deploys vLLM and Open WebUI from Rancher."
 images: ["og.jpg"]
 ---

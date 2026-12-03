@@ -2,7 +2,7 @@
 title: "VM failover and failback with Harvey and NetApp SnapMirror on SUSE Virtualization"
 date: 2026-11-03T02:00:00Z
 draft: false
-tags: ["harvey", "disaster-recovery", "suse-virtualization", "harvester", "kubevirt", "netapp", "snapmirror", "trident"]
+tags: ["harvey", "disaster-recovery", "suse-virtualization", "harvester", "kubevirt", "netapp", "snapmirror", "trident", "ontap", "failover", "iscsi", "business-continuity", "storage", "suse", "virtualization", "kubernetes"]
 summary: "Harvey is a small open source CLI that fails VMs over between two SUSE Virtualization clusters: NetApp SnapMirror moves the disks, Harvey moves the VM definitions and runs stop, final sync, promote and start. Recorded runs of status, metadata sync, failover, reprotect and failback, with measured RTO and RPO."
 images: ["og.jpg"]
 ---

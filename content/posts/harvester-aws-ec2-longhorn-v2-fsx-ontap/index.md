@@ -2,7 +2,7 @@
 title: "SUSE Virtualization on AWS: nested EC2, Kube-OVN, and four storage classes benchmarked"
 date: 2026-11-19
 draft: false
-tags: ["harvester", "suse-virtualization", "aws", "longhorn", "netapp", "kube-ovn", "kubevirt", "benchmark"]
+tags: ["harvester", "suse-virtualization", "aws", "longhorn", "netapp", "kube-ovn", "kubevirt", "benchmark", "ec2", "fsx", "ontap", "trident", "iscsi", "nvme-of", "spdk", "cloud", "live-migration", "storage", "postgresql", "windows", "fio", "suse", "virtualization", "kubernetes"]
 summary: "A 9-node SUSE Virtualization (Harvester) cluster across three AWS Availability Zones on nested-virtualization EC2 instances: networking with Kube-OVN, Longhorn v2 on local NVMe vs EBS gp3, FSx for NetApp ONTAP over iSCSI and NVMe/TCP, and EFS, benchmarked with fio and PostgreSQL inside VMs."
 images: ["og.jpg"]
 ---

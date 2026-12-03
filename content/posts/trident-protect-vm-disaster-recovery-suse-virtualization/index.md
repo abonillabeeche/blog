@@ -2,7 +2,7 @@
 title: "VM disaster recovery with NetApp Trident Protect on SUSE Virtualization (Harvester)"
 date: 2026-11-03T20:30:00Z
 draft: false
-tags: ["netapp", "trident-protect", "trident", "snapmirror", "suse-virtualization", "harvester", "kubevirt", "disaster-recovery"]
+tags: ["netapp", "trident-protect", "trident", "snapmirror", "suse-virtualization", "harvester", "kubevirt", "disaster-recovery", "ontap", "snapshots", "backup", "failover", "iscsi", "nfs", "storage", "suse", "virtualization", "kubernetes"]
 summary: "NetApp Trident Protect replicates a KubeVirt VM, its disks and its definition, between two SUSE Virtualization clusters and fails it over and back. Setup with an S3 AppVault, application-consistent snapshots, AppMirrorRelationship, measured failover and failback times, and the gotchas that cost me a DR copy."
 images: ["og.jpg"]
 ---

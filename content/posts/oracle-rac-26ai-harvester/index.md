@@ -2,7 +2,7 @@
 title: "Oracle RAC 26ai on Harvester: Shared Disks as lun: Passthrough (Like VMware RDM) or Emulated Shareable Disks"
 date: 2026-10-28
 draft: false
-tags: ["harvester", "suse-virtualization", "oracle", "rac", "26ai", "kubevirt", "netapp", "guest-clustering", "licensing"]
+tags: ["harvester", "suse-virtualization", "oracle", "rac", "26ai", "kubevirt", "netapp", "guest-clustering", "licensing", "database", "vmware", "rdm", "high-availability", "shared-disks", "failover", "live-migration", "iscsi", "trident", "longhorn", "linux", "storage", "suse", "virtualization", "kubernetes"]
 summary: "Two ways to attach Oracle RAC shared disks on Harvester, tested on one 26ai cluster on Oracle Linux 9: SCSI passthrough (lun:, like a VMware RDM) and emulated shareable disks with serials (like multi-writer VMDKs). Includes the install without workarounds, failover timings in both modes, an ORAchk score of 92/100, a comparison against Oracle's installation guide, and how to restrict the VMs to licensed hosts."
 images: ["og.jpg"]
 ---

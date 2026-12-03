@@ -2,7 +2,7 @@
 title: "NetApp to NetApp: SnapMirror between two ONTAP simulators for SUSE Virtualization disaster recovery"
 date: 2026-11-03T01:00:00Z
 draft: false
-tags: ["netapp", "ontap", "snapmirror", "trident", "suse-virtualization", "harvester", "disaster-recovery", "kubevirt"]
+tags: ["netapp", "ontap", "snapmirror", "trident", "suse-virtualization", "harvester", "disaster-recovery", "kubevirt", "failover", "iscsi", "nfs", "nvme-of", "snapshots", "storage", "vmware", "suse", "virtualization", "kubernetes"]
 summary: "A second ONTAP simulator, cluster and SVM peering, and Trident volume replication between two SUSE Virtualization clusters: what it takes, how far behind the replica runs with a one-minute schedule, and the gotchas, including a Trident promote quirk and VM disks cloned from images."
 images: ["og.jpg"]
 ---

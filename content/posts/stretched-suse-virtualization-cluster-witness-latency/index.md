@@ -2,7 +2,7 @@
 title: "Stretched SUSE Virtualization cluster: what 50 ms to the witness site does to etcd"
 date: 2026-11-03T20:00:00Z
 draft: false
-tags: ["suse-virtualization", "harvester", "etcd", "rke2", "high-availability", "stretched-cluster", "disaster-recovery"]
+tags: ["suse-virtualization", "harvester", "etcd", "rke2", "high-availability", "stretched-cluster", "disaster-recovery", "netapp", "ontap", "snapmirror", "longhorn", "latency", "benchmark", "failover", "storage", "suse", "virtualization", "kubernetes"]
 summary: "A stretched SUSE Virtualization cluster needs a third site for etcd quorum. I put 25 ms each way between that site and the other two nodes with tc netem and measured the control plane in four scenarios: normal operation, witness as leader, a data center lost, and the worst case with a VM create."
 images: ["og.jpg"]
 ---

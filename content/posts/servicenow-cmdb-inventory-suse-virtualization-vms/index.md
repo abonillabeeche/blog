@@ -2,7 +2,7 @@
 title: "ServiceNow CMDB inventory for SUSE Virtualization VMs"
 date: 2026-11-14
 draft: false
-tags: ["servicenow", "cmdb", "harvester", "suse-virtualization", "kubevirt", "rancher", "itom"]
+tags: ["servicenow", "cmdb", "harvester", "suse-virtualization", "kubevirt", "rancher", "itom", "windows", "windows-server", "sql-server", "microsoft", "vmware", "inventory", "automation", "suse", "virtualization", "kubernetes"]
 summary: "Two ways to get SUSE Virtualization (Harvester) VMs into a ServiceNow CMDB: a Rancher-proxied collector that writes through the Identification and Reconciliation API, and ServiceNow's own Kubernetes Visibility Agent with KubeVirt support. 55 VMs, 8 hypervisor nodes, 4 clusters, and what the CMDB reveals once they're in."
 images: ["og.jpg"]
 ---

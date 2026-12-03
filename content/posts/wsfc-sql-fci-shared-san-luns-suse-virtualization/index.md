@@ -2,7 +2,7 @@
 title: "Windows failover clusters on SUSE Virtualization: shared SAN LUNs with SCSI-3 reservations"
 date: 2026-11-05T18:00:00Z
 draft: false
-tags: ["harvester", "suse-virtualization", "kubevirt", "windows", "sql-server", "wsfc", "netapp", "storage"]
+tags: ["harvester", "suse-virtualization", "kubevirt", "windows", "sql-server", "wsfc", "netapp", "storage", "microsoft", "windows-server", "sql", "database", "failover-clustering", "high-availability", "scsi-3", "persistent-reservations", "shared-disks", "iscsi", "ontap", "suse", "virtualization", "kubernetes"]
 summary: "Guest clustering with Windows Server Failover Clustering and SQL Server FCI on shared SAN LUNs: what the upcoming SUSE Virtualization release looks like, from the new LUN disk option in the UI to a 14/14 validation report and a fenced failover in under 30 seconds. Plus what is merged and what is still pending."
 images: ["og.jpg"]
 ---

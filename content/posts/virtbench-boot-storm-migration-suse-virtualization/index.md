@@ -2,7 +2,7 @@
 title: "Boot-Storm and Live-Migration Benchmarking SUSE Virtualization with Portworx's virtbench"
 date: 2026-11-10
 draft: false
-tags: ["harvester", "suse-virtualization", "portworx", "kubevirt", "vultr", "benchmark", "live-migration"]
+tags: ["harvester", "suse-virtualization", "portworx", "kubevirt", "vultr", "benchmark", "live-migration", "boot-storm", "performance", "storage", "suse", "virtualization", "kubernetes"]
 summary: "Running Portworx's open-source virtbench suite against a 10-node SUSE Virtualization cluster on Vultr bare metal with Portworx-backed VM storage: boot-storm and live-migration numbers at up to 150 simultaneous VMs."
 images: ["og.jpg"]
 ---

@@ -2,7 +2,7 @@
 title: "One network across four clusters: Kube-OVN interconnection on SUSE Virtualization"
 date: 2026-10-20
 draft: false
-tags: ["kube-ovn", "ovn", "harvester", "suse-virtualization", "networking", "sdn", "multi-cluster"]
+tags: ["kube-ovn", "ovn", "harvester", "suse-virtualization", "networking", "sdn", "multi-cluster", "vxlan", "geneve", "overlay", "kubernetes", "kubevirt", "suse", "virtualization"]
 summary: "I connected VMs on separate SUSE Virtualization clusters through one routed network with Kube-OVN's OVN interconnection (OVN-IC): about 1–2 ms between sites, and a data plane that kept running through a control-plane recovery. Here's the setup, the limits and the lessons."
 images: ["og.jpg"]
 # canonicalURL: ""
