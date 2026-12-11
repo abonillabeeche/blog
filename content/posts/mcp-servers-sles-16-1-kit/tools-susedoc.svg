@@ -1,0 +1,92 @@
+<svg class="rich-terminal" viewBox="0 0 1092 269.6" xmlns="http://www.w3.org/2000/svg">
+    <!-- Generated with Rich https://www.textualize.io -->
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .terminal-1354067495-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .terminal-1354067495-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .terminal-1354067495-r1 { fill: #98a84b;font-weight: bold }
+.terminal-1354067495-r2 { fill: #c5c8c6;font-weight: bold }
+.terminal-1354067495-r3 { fill: #c5c8c6 }
+    </style>
+
+    <defs>
+    <clipPath id="terminal-1354067495-clip-terminal">
+      <rect x="0" y="0" width="1072.6" height="218.6" />
+    </clipPath>
+    <clipPath id="terminal-1354067495-line-0">
+    <rect x="0" y="1.5" width="1073.6" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1354067495-line-1">
+    <rect x="0" y="25.9" width="1073.6" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1354067495-line-2">
+    <rect x="0" y="50.3" width="1073.6" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1354067495-line-3">
+    <rect x="0" y="74.7" width="1073.6" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1354067495-line-4">
+    <rect x="0" y="99.1" width="1073.6" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1354067495-line-5">
+    <rect x="0" y="123.5" width="1073.6" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1354067495-line-6">
+    <rect x="0" y="147.9" width="1073.6" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1354067495-line-7">
+    <rect x="0" y="172.3" width="1073.6" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1090" height="267.6" rx="8"/><text class="terminal-1354067495-title" fill="#c5c8c6" text-anchor="middle" x="545" y="27">demo-admin@sles161:&#160;MCP&#160;tools</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#terminal-1354067495-clip-terminal)">
+    
+    <g class="terminal-1354067495-matrix">
+    <text class="terminal-1354067495-r1" x="0" y="20" textLength="24.4" clip-path="url(#terminal-1354067495-line-0)">$&#160;</text><text class="terminal-1354067495-r2" x="24.4" y="20" textLength="927.2" clip-path="url(#terminal-1354067495-line-0)">mcp-list-tools&#160;/usr/local/bin/mcp-server-susedoc&#160;-import&#160;/opt/susedoc/export</text><text class="terminal-1354067495-r3" x="1073.6" y="20" textLength="12.2" clip-path="url(#terminal-1354067495-line-0)">
+</text><text class="terminal-1354067495-r3" x="0" y="44.4" textLength="707.6" clip-path="url(#terminal-1354067495-line-1)">server:&#160;{&#x27;name&#x27;:&#160;&#x27;mcp-server-susedoc&#x27;,&#160;&#x27;version&#x27;:&#160;&#x27;0.1.6&#x27;}</text><text class="terminal-1354067495-r3" x="1073.6" y="44.4" textLength="12.2" clip-path="url(#terminal-1354067495-line-1)">
+</text><text class="terminal-1354067495-r3" x="0" y="68.8" textLength="732" clip-path="url(#terminal-1354067495-line-2)">define_term:&#160;Look&#160;up&#160;a&#160;term&#160;or&#160;abbreviation&#160;in&#160;the&#160;glossary.</text><text class="terminal-1354067495-r3" x="1073.6" y="68.8" textLength="12.2" clip-path="url(#terminal-1354067495-line-2)">
+</text><text class="terminal-1354067495-r3" x="0" y="93.2" textLength="1073.6" clip-path="url(#terminal-1354067495-line-3)">find_command:&#160;Find&#160;the&#160;documented&#160;shell&#160;commands&#160;containing&#160;all&#160;given&#160;words&#160;and&#160;the&#160;cha…</text><text class="terminal-1354067495-r3" x="1073.6" y="93.2" textLength="12.2" clip-path="url(#terminal-1354067495-line-3)">
+</text><text class="terminal-1354067495-r3" x="0" y="117.6" textLength="1073.6" clip-path="url(#terminal-1354067495-line-4)">list_documents:&#160;List&#160;the&#160;available&#160;documents&#160;(guides)&#160;with&#160;id,&#160;title,&#160;summary&#160;and&#160;produ…</text><text class="terminal-1354067495-r3" x="1073.6" y="117.6" textLength="12.2" clip-path="url(#terminal-1354067495-line-4)">
+</text><text class="terminal-1354067495-r3" x="0" y="142" textLength="1073.6" clip-path="url(#terminal-1354067495-line-5)">list_glossary:&#160;List&#160;every&#160;glossary&#160;term&#160;and&#160;definition,&#160;with&#160;the&#160;documents&#160;that&#160;use&#160;eac…</text><text class="terminal-1354067495-r3" x="1073.6" y="142" textLength="12.2" clip-path="url(#terminal-1354067495-line-5)">
+</text><text class="terminal-1354067495-r3" x="0" y="166.4" textLength="1073.6" clip-path="url(#terminal-1354067495-line-6)">read_document:&#160;Return&#160;a&#160;document&#x27;s&#160;metadata&#160;and&#160;table&#160;of&#160;contents.&#160;If&#160;chapter_id&#160;is&#160;giv…</text><text class="terminal-1354067495-r3" x="1073.6" y="166.4" textLength="12.2" clip-path="url(#terminal-1354067495-line-6)">
+</text><text class="terminal-1354067495-r3" x="0" y="190.8" textLength="1073.6" clip-path="url(#terminal-1354067495-line-7)">search_docs:&#160;Full&#160;text&#160;search&#160;over&#160;all&#160;chapters.&#160;Returns&#160;ranked&#160;hits&#160;with&#160;doc_id&#160;and&#160;ch…</text><text class="terminal-1354067495-r3" x="1073.6" y="190.8" textLength="12.2" clip-path="url(#terminal-1354067495-line-7)">
+</text><text class="terminal-1354067495-r3" x="1073.6" y="215.2" textLength="12.2" clip-path="url(#terminal-1354067495-line-8)">
+</text>
+    </g>
+    </g>
+</svg>
