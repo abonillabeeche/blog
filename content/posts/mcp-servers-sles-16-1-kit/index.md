@@ -3,7 +3,7 @@ title: "Set up SUSE MCP servers with kit on SLES 16.1: systemd, snapper, docs, R
 date: 2026-12-11
 draft: false
 tags: ["mcp", "sles", "rancher", "multi-linux-manager", "suse-observability", "ai", "selinux"]
-summary: "Step-by-step commands to run kit, the MCP host in SLES 16.1, with the systemd, snapper, SUSEConnect, SUSE documentation, Rancher and Multi-Linux Manager MCP servers on one VM, each limited by polkit or RBAC. Includes the SELinux fixes and a known issue with the Observability MCP server."
+summary: "Step-by-step commands to run kit, the MCP host in SLES 16.1, with the systemd, snapper, SUSEConnect, SUSE documentation, Rancher and Multi-Linux Manager MCP servers on one VM, each limited by polkit or RBAC. Adds a small MCP bridge to Rancher's AI assistant (Liz). Includes the SELinux fixes and a known issue with the Observability MCP server."
 images: ["og.jpg"]
 ---
 
@@ -15,6 +15,7 @@ images: ["og.jpg"]
 - I rebuilt the MCP demos from the [SUSE AI Factory video series](https://suse-ai-factory-videos.5glinux.com/) on a fresh SLES 16.1 VM: systemd + snapper + SUSEConnect, SUSE documentation, Rancher and Multi-Linux Manager all work with a local gpt-oss-120b model.
 - Every change goes through the permissions of a real account: polkit for systemd, snapper's `ALLOW_USERS`, Rancher RBAC for the Rancher token, and a Multi-Linux Manager user limited to one system group. All three "not allowed" tests were refused.
 - SELinux stays enforcing. Two fixes were needed, both for snapper: a mislabeled `/etc/sysconfig/snapper` in the Minimal VM image and a file context for `.snapshots` under `/srv`. Podman volume mounts need `:Z`.
+- Rancher's AI assistant (Liz) has no MCP endpoint, so I wrote a small MCP bridge for its WebSocket API ([liz-mcp.py](liz-mcp.py)). kit can ask Liz's agents and approve Liz's planned changes from the terminal; the `liz-user` role and the user's normal RBAC limit what Liz may do.
 - kit 0.107 cannot connect to the current SUSE Observability MCP server (`unsupported protocol version: "2026-07-28"`). Its setup is below; use a different MCP client for that one until kit catches up.
 
 This post is a command reference. Each section adds one MCP server to the same VM, with the exact files I used and the output of a real run. Replace the `<placeholders>` with your own values.
@@ -27,6 +28,7 @@ This post is a command reference. Each section adds one MCP server to the same V
 | An OpenAI-compatible model endpoint with tool calling | gpt-oss-120b on llama.cpp behind a LiteLLM gateway (64k context) |
 | Rancher (for the Rancher section) | Rancher v2.15 |
 | SUSE Multi-Linux Manager (for the MLM section) | Multi-Linux Manager 5.2.1 with two SLES 16.1 clients |
+| Rancher AI Assistant (for the Liz section) | `rancher-ai-agent` v1.1.0; GLM-5.3-flash as kit's model |
 | SUSE Observability with the MCP server enabled (for the Observability section) | SUSE Observability SaaS tenant |
 
 | Component | Version |
@@ -608,6 +610,120 @@ For Claude Code, the equivalent command is `claude mcp add --transport http obse
 
 Context size matters here: in a Codex session, the tool list and the server's resources came to more than 100k tokens, so gpt-oss-120b with 64k context failed. Video 221 ran on a model with a larger context window.
 
+## Step 9: Ask Liz from the terminal
+
+Goal: use Rancher's AI assistant (Liz, the `rancher-ai-agent` chart) from kit, so its agents for Rancher, Fleet, virtualization, provisioning and audit answer terminal requests. Liz runs its own model and its own MCP tools inside Rancher; kit only needs a small bridge.
+
+Liz has no MCP endpoint of its own. Its UI talks to a WebSocket behind the Rancher API proxy:
+
+```text
+wss://<rancher>/api/v1/namespaces/cattle-ai-agent-system
+      /services/http:rancher-ai-agent:80/proxy/v1/ws/messages[/<chat-id>]
+```
+
+(One URL, split here to fit the page.)
+
+A client sends `{"prompt": "...", "agent": "<optional agent name>"}` with the cookie `R_SESS=<rancher-token>` and reads tagged text until `</message>`. When Liz wants to change something, it sends a `<confirmation-response>` with the planned patch and waits. A `yes` as the next message in the same chat applies the change; anything else cancels it. I wrote `liz-mcp`, a 175-line stdio MCP server (Python standard library + `websocket-client`), that turns this into three tools:
+
+| Tool | What it does |
+|---|---|
+| `list_liz_agents` | lists the Liz agents this user can use, with their status |
+| `ask_liz(prompt, chat_id?, agent?)` | sends a request and returns the `chat_id` and Liz's answer without the raw tool output; if Liz pauses for a confirmation, it adds a short summary of the plan |
+| `confirm_liz(chat_id, approve)` | answers a pending confirmation with `yes` or `no` |
+
+Requirements: Rancher with the Rancher AI Assistant installed (here `rancher-ai-agent` v1.1.0) and the Rancher user and token from step 6.
+
+### 9.1 Give the user the Liz User role
+
+Liz's chart creates the GlobalRole `liz-user` ("Liz (Rancher AI Assistant) User"). It allows the proxy call to the agent Service and little else; Liz then acts with the user's own Rancher permissions. Assign it in **Users & Authentication → Users → demo-agent → Edit Config → Global Permissions**, or apply `liz-rbac.yaml`:
+
+```yaml
+apiVersion: management.cattle.io/v3
+kind: GlobalRoleBinding
+metadata:
+  name: demo-agent-liz-user
+globalRoleName: liz-user
+userName: <demo-agent-user-id>
+```
+
+```console
+kubectl --kubeconfig <rancher-local.yaml> apply -f liz-rbac.yaml
+```
+
+### 9.2 Install liz-mcp
+
+```console
+sudo zypper -n in python313-websocket-client
+curl -fsSLO https://blog.5glinux.com/posts/mcp-servers-sles-16-1-kit/liz-mcp.py
+sudo install -m 755 liz-mcp.py /usr/local/bin/liz-mcp
+umask 077; echo '<rancher-token>' > ~/.config/rancher-token
+```
+
+Read [liz-mcp.py](liz-mcp.py) before you install it. It reads `RANCHER_URL` and `RANCHER_TOKEN` from the environment. Set `LIZ_MCP_RAW=/tmp/liz.log` to log every raw WebSocket frame. For a private CA, trust it as in step 6.4.
+
+![Terminal: mcp-list-tools shows the liz-mcp server with three tools: list_liz_agents, ask_liz and confirm_liz](tools-liz.svg)
+
+### 9.3 Configure kit
+
+`/home/demo-admin/.kit-liz-system.txt`:
+
+```text
+You are a terminal assistant for a Rancher user. For anything about
+Rancher, clusters, Fleet, virtual machines or applications, ask Liz with
+the ask_liz tool and pass on its answer; reuse the chat_id to continue a
+conversation.
+If Liz asks for confirmation, show the user exactly what Liz plans to do
+and stop. Only call confirm_liz after the user has said yes or no in
+their own message.
+Keep answers short.
+```
+
+`/home/demo-admin/.kit-liz.yml`:
+
+```yaml
+system-prompt: /home/demo-admin/.kit-liz-system.txt
+model: openai/glm-5.3-flash
+provider-url: http://<llm-gateway>/v1
+provider-api-key: <key>
+no-core-tools: true
+mcpServers:
+  liz:
+    type: local
+    command: ["/usr/local/bin/liz-mcp"]
+    environment:
+      RANCHER_URL: https://<rancher>
+      RANCHER_TOKEN: "${env://RANCHER_TOKEN}"
+```
+
+I used GLM-5.3-flash for kit here because the confirmation needs `kit -c` (continue the last session), which fails with gpt-oss-120b on llama.cpp (see Troubleshooting). Liz itself runs on the model its chart is configured with.
+
+### 9.4 Run it
+
+Use a separate directory so that `kit -c` continues the Liz session and not another one:
+
+```console
+mkdir -p ~/liz && cd ~/liz
+export RANCHER_TOKEN=$(cat ~/.config/rancher-token)
+kit --config ~/.kit-liz.yml "Which Liz agents can I use?"
+```
+
+![Terminal: kit calls liz list_liz_agents and lists eight agents: appco, audit-trail, fleet, provisioning, rancher, store-camera (error), virtualization and vm-migration](run-liz-agents.svg)
+
+A change stops at Liz's confirmation, and kit shows the plan:
+
+![Terminal: kit calls liz ask_liz to scale demo-agent-web to 3 replicas; Liz's rancher agent plans replace /spec/replicas = 3 and waits; kit shows the plan and asks yes or no](run-liz-scale.svg)
+
+Approve it in the next turn with `-c`:
+
+![Terminal: kit -c "Yes, apply it." calls liz confirm_liz with approve=true; Liz reports 3 of 3 pods running and kubectl shows demo-agent-web 3/3](run-liz-confirm.svg)
+
+Liz has the user's permissions and no more. `demo-agent` has no Audit Trail role, so Liz's audit-trail agent was refused and said so:
+
+![Terminal: kit asks Liz who changed demo-agent-web today; Liz routes it to the audit-trail agent, which is denied because the user cannot read the Rancher Audit Trail](run-liz-audit.svg)
+
+> [!NOTE] Liz keeps chats in memory
+> With Liz's default chat storage (`in-memory`), a chat and its pending confirmation are lost when the `rancher-ai-agent` pod restarts. `confirm_liz` then fails, and you need to send the request again.
+
 ## SELinux summary
 
 SELinux stayed enforcing for the whole build. All denials, from `/var/log/audit/audit.log`:
@@ -627,6 +743,7 @@ kit, the systemd MCP server with gatekeeper, the SUSEConnect server, `mcp-server
 - **`Cannot determine type of 'item'` on `kit -c`.** llama.cpp rejected gpt-oss reasoning items from the previous turn. Send complete prompts without `-c`.
 - **`listClusters` returns an empty error.** Your Rancher user cannot list clusters in the local cluster. Add the `mcp-cluster-viewer` GlobalRole from step 6.2.
 - **`Package 'mcp-server-systemd-gatekeeper' not found`.** Activate Package Hub.
+- **`liz-mcp error: Handshake status 401 Unauthorized`.** The Rancher token is wrong or expired. Create a new one (step 6.3).
 - **`mcp-server-susedoc: command not found` under sudo.** Use `/usr/local/bin/mcp-server-susedoc`.
 
 ## Clean up
@@ -634,6 +751,7 @@ kit, the systemd MCP server with gatekeeper, the SUSEConnect server, `mcp-server
 ```console
 kubectl -n mcp-demo delete deployment demo-agent-web          # on <cluster-a>
 kubectl --kubeconfig <rancher-local.yaml> delete -f rancher-rbac.yaml
+kubectl --kubeconfig <rancher-local.yaml> delete -f liz-rbac.yaml
 ```
 
 Delete the Rancher API key, the `demo-agent` and `mcp-agent` users, and `~/.config/so-token` when you finish.
@@ -642,4 +760,5 @@ Delete the Rancher API key, the `demo-agent` and `mcp-agent` users, and `~/.conf
 
 - Most of SUSE's MCP stack installs with `zypper` on SLES 16.1. Exceptions are `mcp-server-susedoc` (GitHub release), `rancher-ai-mcp` (build from source) and the Multi-Linux Manager server (container image).
 - Safety comes from the account behind each server, not from the model. Every refused request in this post was refused by polkit, Rancher RBAC or Multi-Linux Manager.
+- Agents can call other agents. Through `liz-mcp`, kit hands Rancher work to Liz, and Liz's own confirmation step still guards every change.
 - A 64k-context local model works for focused servers (systemd, docs, Rancher, Multi-Linux Manager) when the system prompt tells it to filter. Large tool sets such as Observability need more context.
