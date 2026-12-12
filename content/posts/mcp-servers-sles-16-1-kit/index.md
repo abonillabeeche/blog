@@ -828,7 +828,7 @@ mcpServers:
               "sudo", "-n", "suseconnect-mcp"]
 ```
 
-Use key authentication: kit cannot answer a password prompt. In my lab I connected through an admin account and `sudo -iu demo-admin`, which runs the servers as the same user.
+Use key authentication: kit cannot answer a password prompt.
 
 ```console
 source ~/mcp/env.sh && mkdir -p ~/mcp/run && cd ~/mcp/run
