@@ -402,14 +402,21 @@ kubectl --kubeconfig <rancher-local.yaml> apply -f rancher-rbac.yaml
 
 ### 6.3 Create the token
 
-Log in as `demo-agent` → avatar → **Account & API Keys → Create API Key**, no scope, with an expiry. Or from a script (7-day token):
+Log in as `demo-agent` → avatar → **Account & API Keys → Create API Key**, no scope, with an expiry. Or from a script: log in, use the login token to create a 7-day API key, then log the session out. Rancher limits a login token to the session lifetime (`auth-user-session-ttl-minutes`, 16 hours by default) whatever `ttl` you ask for, so do not use the login token itself.
 
 ```console
-curl -s https://<rancher>/v3-public/localProviders/local?action=login \
+R=https://<rancher>
+S=$(curl -s "$R/v3-public/localProviders/local?action=login" \
   -H 'Content-Type: application/json' \
   -d '{"username": "demo-agent", "password": "<password>",
-       "responseType": "token", "description": "kit MCP", "ttl": 604800000}' \
+       "responseType": "token"}' \
+  | python3 -c 'import json,sys;print(json.load(sys.stdin)["token"])')
+curl -s "$R/v3/tokens" -H "Authorization: Bearer $S" \
+  -H 'Content-Type: application/json' \
+  -d '{"type": "token", "description": "kit MCP", "ttl": 604800000}' \
   | python3 -c 'import json,sys;print(json.load(sys.stdin)["token"])'
+curl -s -o /dev/null -X POST "$R/v3/tokens?action=logout" \
+  -H "Authorization: Bearer $S"
 ```
 
 ### 6.4 Configure kit
@@ -660,7 +667,16 @@ sudo install -m 755 liz-mcp.py /usr/local/bin/liz-mcp
 umask 077; echo '<rancher-token>' > ~/.config/rancher-token
 ```
 
-Read [liz-mcp.py](liz-mcp.py) before you install it. It reads `RANCHER_URL` and `RANCHER_TOKEN` from the environment. Set `LIZ_MCP_RAW=/tmp/liz.log` to log every raw WebSocket frame. For a private CA, trust it as in step 6.4.
+Read [liz-mcp.py](liz-mcp.py) before you install it. It reads these environment variables:
+
+| Variable | What it does |
+|---|---|
+| `RANCHER_URL`, `RANCHER_TOKEN` | Rancher address and API token (required) |
+| `LIZ_MCP_TIMEOUT` | longest wait for one Liz answer, in seconds (default 300). After it, `liz-mcp` returns Liz's partial answer as a tool error, so the model knows it is incomplete. |
+| `LIZ_MCP_PROGRESS_FILE` | file that gets one line for each step Liz takes: which agent it asked, which resources it read, and "still working" every 15 seconds |
+| `LIZ_MCP_RAW` | file that gets every raw WebSocket frame, for debugging |
+
+Liz can take minutes on a broad question, because one request turns into several model calls inside Liz. `liz-mcp` also sends MCP progress notifications, but kit does not request them, so use the progress file to see what Liz is doing. For a private CA, trust it as in step 6.4.
 
 ![Terminal: mcp-list-tools shows the liz-mcp server with three tools: list_liz_agents, ask_liz and confirm_liz](tools-liz.svg)
 
@@ -705,8 +721,17 @@ Use a separate directory so that `kit -c` continues the Liz session and not anot
 ```console
 mkdir -p ~/liz && cd ~/liz
 export RANCHER_TOKEN=$(cat ~/.config/rancher-token)
+export LIZ_MCP_PROGRESS_FILE=/tmp/liz-progress.log
 kit --config ~/.kit-liz.yml "Which Liz agents can I use?"
 ```
+
+kit passes its environment to the MCP servers it starts, so the exported variables reach `liz-mcp`. In a second terminal, follow Liz's steps. For a question about the pods in `mcp-demo`, the file looked like this:
+
+```console
+tail -f /tmp/liz-progress.log
+```
+
+![Terminal: the Liz progress file shows Liz asking its rancher agent, reading the two demo-agent-web pods, then still working at 24 and 39 seconds](run-liz-progress.svg)
 
 ![Terminal: kit calls liz list_liz_agents and lists eight agents: appco, audit-trail, fleet, provisioning, rancher, store-camera (error), virtualization and vm-migration](run-liz-agents.svg)
 
