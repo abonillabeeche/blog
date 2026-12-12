@@ -16,7 +16,8 @@ images: ["og.jpg"]
 - Every change goes through the permissions of a real account: polkit for systemd, snapper's `ALLOW_USERS`, Rancher RBAC for the Rancher token, and a Multi-Linux Manager user limited to one system group. All three "not allowed" tests were refused.
 - SELinux stays enforcing. Two fixes were needed, both for snapper: a mislabeled `/etc/sysconfig/snapper` in the Minimal VM image and a file context for `.snapshots` under `/srv`. Podman volume mounts need `:Z`.
 - Rancher's AI assistant (Liz) has no MCP endpoint, so I wrote a small MCP bridge for its WebSocket API ([liz-mcp.py](liz-mcp.py)). kit can ask Liz's agents and approve Liz's planned changes from the terminal; the `liz-user` role and the user's normal RBAC limit what Liz may do.
-- kit 0.107 cannot connect to the current SUSE Observability MCP server (`unsupported protocol version: "2026-07-28"`). Its setup is below; use a different MCP client for that one until kit catches up.
+- kit also runs on macOS. On a Mac, the documentation, Rancher, Liz and Multi-Linux Manager servers run locally, and kit starts the systemd, snapper and SUSEConnect servers on the SLES server over SSH (step 10).
+- kit 0.107 cannot connect to the current SUSE Observability MCP server (`unsupported protocol version: "2026-07-28"`). Its setup is below; kit 0.148.1, the newest release, fails too. Use a different MCP client for that one until kit catches up.
 
 This post is a command reference. Each section adds one MCP server to the same VM, with the exact files I used and the output of a real run. Replace the `<placeholders>` with your own values.
 
@@ -623,13 +624,13 @@ wss://<rancher>/api/v1/namespaces/cattle-ai-agent-system
 
 (One URL, split here to fit the page.)
 
-A client sends `{"prompt": "...", "agent": "<optional agent name>"}` with the cookie `R_SESS=<rancher-token>` and reads tagged text until `</message>`. When Liz wants to change something, it sends a `<confirmation-response>` with the planned patch and waits. A `yes` as the next message in the same chat applies the change; anything else cancels it. I wrote `liz-mcp`, a 175-line stdio MCP server (Python standard library + `websocket-client`), that turns this into three tools:
+A client sends `{"prompt": "...", "agent": "<optional agent name>"}` with the cookie `R_SESS=<rancher-token>` and reads tagged text until `</message>`. When Liz wants to change something, it sends a `<confirmation-response>` with the planned patch and waits. A `yes` as the next message in the same chat applies the change; anything else cancels it. I wrote `liz-mcp`, a small stdio MCP server (Python standard library + `websockets`), that turns this into three tools. It is also proposed upstream in [rancher/rancher-ai-agent#602](https://github.com/rancher/rancher-ai-agent/pull/602).
 
 | Tool | What it does |
 |---|---|
 | `list_liz_agents` | lists the Liz agents this user can use, with their status |
 | `ask_liz(prompt, chat_id?, agent?)` | sends a request and returns the `chat_id` and Liz's answer without the raw tool output; if Liz pauses for a confirmation, it adds a short summary of the plan |
-| `confirm_liz(chat_id, approve)` | answers a pending confirmation with `yes` or `no` |
+| `confirm_liz(chat_id, approve, feedback?)` | answers a pending confirmation or plan approval with `yes` or `no`; for plans, `feedback` asks Liz for a new plan |
 
 Requirements: Rancher with the Rancher AI Assistant installed (here `rancher-ai-agent` v1.1.0) and the Rancher user and token from step 6.
 
@@ -653,7 +654,7 @@ kubectl --kubeconfig <rancher-local.yaml> apply -f liz-rbac.yaml
 ### 9.2 Install liz-mcp
 
 ```console
-sudo zypper -n in python313-websocket-client
+sudo zypper -n in python313-websockets
 curl -fsSLO https://blog.5glinux.com/posts/mcp-servers-sles-16-1-kit/liz-mcp.py
 sudo install -m 755 liz-mcp.py /usr/local/bin/liz-mcp
 umask 077; echo '<rancher-token>' > ~/.config/rancher-token
@@ -724,6 +725,189 @@ Liz has the user's permissions and no more. `demo-agent` has no Audit Trail role
 > [!NOTE] Liz keeps chats in memory
 > With Liz's default chat storage (`in-memory`), a chat and its pending confirmation are lost when the `rancher-ai-agent` pod restarts. `confirm_liz` then fails, and you need to send the request again.
 
+## Step 10: Run the MCP servers from a Mac
+
+If you want to run the applicable MCP servers on your own computer instead of on the SLES server, kit has macOS builds. This table shows where each server runs:
+
+| Server | Where it runs | How |
+|---|---|---|
+| SUSE documentation, Rancher | on the Mac | build from source with Go |
+| Liz (`liz-mcp`) | on the Mac | Python script, started with `uv` |
+| Multi-Linux Manager | on the Mac | container in Rancher Desktop (or Podman) |
+| systemd, snapper, SUSEConnect | on the SLES server | kit starts them over SSH; they manage the server they run on |
+| SUSE Observability | remote | does not work with kit 0.148.1 either (see 10.6) |
+
+Requirements on the Mac: Go, Git, [uv](https://docs.astral.sh/uv/), [Rancher Desktop](https://rancherdesktop.io/) (or Podman), and SSH key access to the SLES server as `demo-admin`. I used an Apple silicon Mac with macOS 26.
+
+### 10.1 Install kit and build the servers
+
+kit's install script downloads the release for your CPU, checks its SHA-256 checksum and installs it to `~/.local/bin`. Read it first:
+
+```console
+curl -fsSL -o install.sh \
+  https://raw.githubusercontent.com/mark3labs/kit/master/install.sh
+less install.sh
+bash install.sh --bin-dir ~/.local/bin
+```
+
+`mcp-server-susedoc` has no macOS release, but its source builds as is. Build `rancher-ai-mcp` as in step 6.1:
+
+```console
+V=0.1.7
+URL=https://github.com/openSUSE/mcp-server-susedoc/releases/download/v$V
+curl -fsSLO $URL/mcp-server-susedoc-$V.tar.gz
+tar xzf mcp-server-susedoc-$V.tar.gz && cd mcp-server-susedoc-$V
+CGO_ENABLED=0 go build -o ~/.local/bin/mcp-server-susedoc ./cmd/mcp-server-susedoc
+cd .. && git clone --depth 1 https://github.com/rancher/rancher-ai-mcp
+cd rancher-ai-mcp
+GOTOOLCHAIN=auto CGO_ENABLED=0 go build -o ~/.local/bin/rancher-ai-mcp .
+```
+
+Build the documentation export as in step 5, in your home directory:
+
+```console
+mkdir -p ~/.local/share/susedoc && cd ~/.local/share/susedoc
+git clone -q --depth 1 https://github.com/SUSE/doc-modular.git
+mkdir sles
+for d in articles common concepts glues references snippets tasks; do
+  ln -s ../doc-modular/en/$d sles/$d
+done
+cp doc-modular/en/DC-SLES-* doc-modular/en/DC-SLE-* sles/
+~/.local/bin/mcp-server-susedoc -d sles -export export
+```
+
+Pull the Multi-Linux Manager image. It has an arm64 build, so it runs natively on Apple silicon:
+
+```console
+docker pull registry.suse.com/suse/agentic/mcp/multi-linux-manager:latest
+```
+
+![Terminal on a Mac: kit version 0.148.1, kit, mcp-server-susedoc and rancher-ai-mcp in ~/.local/bin, 89 exported guides, and the Multi-Linux Manager image (451 MB)](mac-setup.svg)
+
+### 10.2 Keep the secrets out of the configs
+
+Put each secret in its own file, readable only by you, and export them before you run kit. Each config below reads them with `${env://...}`:
+
+```console
+mkdir -p ~/mcp ~/.config/mcp && chmod 700 ~/.config/mcp
+cd ~/.config/mcp && umask 077
+echo '<llm-key>'       > llm-key
+echo '<rancher-token>' > rancher-token
+cp <path-to>/mlm-mcp.env <path-to>/ca.pem .     # from step 7.2
+cat > ~/mcp/env.sh <<'EOF'
+export LLM_KEY=$(cat ~/.config/mcp/llm-key)
+export RANCHER_TOKEN=$(cat ~/.config/mcp/rancher-token)
+EOF
+```
+
+kit on macOS also loads agent skills it finds in your home directory (for example, skills installed for other agent tools) and adds them to the model's context. Add `no-skills: true` to each config, or run kit with `--bare`. kit does not expand `~` in `command`, so use full paths (`/Users/<you>/...`).
+
+### 10.3 SLES server tools over SSH
+
+systemd, snapper and SUSEConnect servers read and change the system they run on, so they stay on the SLES server. kit starts them over SSH and talks to them through the SSH session's standard input and output. They run as `demo-admin`, so the polkit rules, snapper's `ALLOW_USERS` and the sudoers rule from step 4 still decide what they may do.
+
+`~/mcp/kit-sles.yml` (`sles-system.txt` is the system prompt from step 4.5):
+
+```yaml
+system-prompt: /Users/<you>/mcp/sles-system.txt
+model: openai/glm-5.3-flash
+provider-url: http://<llm-gateway>/v1
+provider-api-key: "${env://LLM_KEY}"
+no-core-tools: true
+no-skills: true
+mcpServers:
+  systemd:
+    type: local
+    command: ["ssh", "-T", "demo-admin@<sles-host>", "mcp-server-systemd"]
+  snapper:
+    type: local
+    command: ["ssh", "-T", "demo-admin@<sles-host>", "mcp-server-snapper"]
+  suseconnect:
+    type: local
+    command: ["ssh", "-T", "demo-admin@<sles-host>",
+              "sudo", "-n", "suseconnect-mcp"]
+```
+
+Use key authentication: kit cannot answer a password prompt. In my lab I connected through an admin account and `sudo -iu demo-admin`, which runs the servers as the same user.
+
+```console
+source ~/mcp/env.sh && mkdir -p ~/mcp/run && cd ~/mcp/run
+kit --config ~/mcp/kit-sles.yml \
+  "Which demo-* services on the server are failed, and why? Check the journal."
+```
+
+![Terminal on a Mac: kit calls the systemd tools on the SLES server over SSH, finds no failed demo services now, and explains from the journal that demo-legacy and demo-web failed earlier because both tried to bind port 8080](mac-run-sles.svg)
+
+### 10.4 Documentation, Rancher and Liz on the Mac
+
+`~/mcp/kit-docs.yml` (same first six lines as above, with its own system prompt):
+
+```yaml
+mcpServers:
+  susedoc:
+    type: local
+    command: ["/Users/<you>/.local/bin/mcp-server-susedoc",
+              "-import", "/Users/<you>/.local/share/susedoc/export"]
+```
+
+![Terminal on a Mac: kit calls susedoc define_term for KSM, then list_glossary and list_documents, and answers with the definition and the KVM virtualization guide](mac-run-docs.svg)
+
+`~/mcp/kit-rancher.yml` (system prompt from step 6.4):
+
+```yaml
+mcpServers:
+  rancher:
+    type: local
+    command: ["/Users/<you>/.local/bin/rancher-ai-mcp", "serve", "--stdio",
+              "--rancher-url", "https://<rancher>"]
+    environment:
+      RANCHER_TOKEN: "${env://RANCHER_TOKEN}"
+```
+
+![Terminal on a Mac: kit calls rancher getCurrentUser and listKubernetesResources for mcp-demo; one call hits a transient tunnel error, a retry works, and the answer lists demo-agent-web with 2 of 2 replicas ready](mac-run-rancher.svg)
+
+Download `liz-mcp.py` to `~/mcp/` as in step 9.2. `~/mcp/kit-liz.yml` (system prompt from step 9.3); `uv run` installs the script's only dependency, `websockets`, from the script header:
+
+```yaml
+mcpServers:
+  liz:
+    type: local
+    command: ["uv", "run", "-q", "/Users/<you>/mcp/liz-mcp.py"]
+    environment:
+      RANCHER_URL: https://<rancher>
+      RANCHER_TOKEN: "${env://RANCHER_TOKEN}"
+```
+
+![Terminal on a Mac: kit calls liz ask_liz; Liz's rancher agent lists the two running demo-agent-web pods in mcp-demo](mac-run-liz.svg)
+
+### 10.5 Multi-Linux Manager in a container
+
+`~/mcp/kit-mlm.yml` (system prompt from step 7.3):
+
+```yaml
+mcpServers:
+  mlm:
+    type: local
+    command: ["docker", "run", "-i", "--rm",
+              "--env-file", "/Users/<you>/.config/mcp/mlm-mcp.env",
+              "-v", "/Users/<you>/.config/mcp/ca.pem:/certs/ca.pem:ro",
+              "registry.suse.com/suse/agentic/mcp/multi-linux-manager:latest"]
+```
+
+macOS has no SELinux, so the volume needs no `:Z`. Rancher Desktop cannot mount a file through a symbolic link: if `ca.pem` is a symlink, docker fails with `mkdir ...: file exists` and kit only reports `transport closed`. Mount the real file.
+
+![Terminal on a Mac: kit calls mlm list_systems_needing_update_for_cve for CVE-2026-102633 and reports that no system is affected any more](mac-run-mlm.svg)
+
+This answer is correct: the agent had patched both affected systems in step 7.
+
+### 10.6 SUSE Observability is still blocked
+
+kit 0.148.1, the newest release, does not fix the problem from step 8. Observability's server now lists only protocol `2026-07-28`, which kit does not support yet:
+
+![Terminal on a Mac: kit 0.148.1 warns that it failed to load the observability server because server/discover lists no protocol version it supports](mac-obs-fail.svg)
+
+Use another MCP client for Observability, as described in step 8.
+
 ## SELinux summary
 
 SELinux stayed enforcing for the whole build. All denials, from `/var/log/audit/audit.log`:
@@ -743,7 +927,8 @@ kit, the systemd MCP server with gatekeeper, the SUSEConnect server, `mcp-server
 - **`Cannot determine type of 'item'` on `kit -c`.** llama.cpp rejected gpt-oss reasoning items from the previous turn. Send complete prompts without `-c`.
 - **`listClusters` returns an empty error.** Your Rancher user cannot list clusters in the local cluster. Add the `mcp-cluster-viewer` GlobalRole from step 6.2.
 - **`Package 'mcp-server-systemd-gatekeeper' not found`.** Activate Package Hub.
-- **`liz-mcp error: Handshake status 401 Unauthorized`.** The Rancher token is wrong or expired. Create a new one (step 6.3).
+- **`transport closed` for a container server on a Mac.** Run the `docker run` command by hand to see the error. A bind-mounted symbolic link fails in Rancher Desktop with `file exists`.
+- **`Rancher refused the connection: HTTP 401`** from `liz-mcp`. The Rancher token is wrong or expired. Create a new one (step 6.3).
 - **`mcp-server-susedoc: command not found` under sudo.** Use `/usr/local/bin/mcp-server-susedoc`.
 
 ## Clean up
