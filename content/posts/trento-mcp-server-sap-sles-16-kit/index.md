@@ -21,7 +21,7 @@ images: ["og.jpg"]
 
 In the [earlier post about MCP servers on SLES 16.1](/posts/mcp-servers-sles-16-1-kit/) I connected kit to systemd, snapper, the SUSE documentation, Rancher and Multi-Linux Manager. This post adds Trento, step by step, for people who look after SAP systems on SLES every day. You need root on one SLES server and a login to a Trento Server; everything else is a package and two small text files.
 
-I used the public Trento demo at [demo.trento-project.io](https://demo.trento-project.io/) (user `demo`, password `demopass`), so you can repeat every step without your own SAP landscape.
+I used the public Trento demo at [demo.trento-project.io](https://demo.trento-project.io/), so you can repeat every step without your own SAP landscape.
 
 ![Trento web console, "At a glance" page: global health shows 0 passing, 1 warning and 5 critical, with six SAP systems NW1, NW2, NWD, NWJ, NWP and NWQ and a health icon for their application instances, cluster, database and hosts](trento-dashboard.jpg)
 
@@ -355,13 +355,13 @@ Tools that do something:
 - `Settings_test_alerting_settings`: sends a test email.
 - `Settings_test_smlm_settings`: tests the connection to Multi-Linux Manager.
 
-Trento records these actions under the token's user. In my test, the checks run that kit started appears in the activity log as `cluster_checks_execution_request` by user `demo` at 15:04:29 UTC, the same as a click in the console.
+Trento records these actions under the token's user. In my test, the checks run that kit started appears in the activity log as `cluster_checks_execution_request` by my demo user at 15:04:29 UTC, the same as a click in the console.
 
 Other points from the test:
 
 - `Settings_get_smlm_settings` returns the Multi-Linux Manager URL and user name, not the password.
 - `mcp-server-trento` marks every tool, even the read-only list calls, as "not read-only" (`readOnlyHint: false`), so control what the agent can do with Trento user abilities and `TAG_FILTER`, not with an MCP client's read-only filter.
-- On the Trento side, each user has a set of abilities. On the demo, user `demo` has five: `all:cluster_checks_execution`, `all:host_checks_execution`, `all:cluster_checks_selection`, `all:host_checks_selection` and `all:checks_customization`. A dedicated Trento user for the agent with only the abilities you want, and a token with an expiration date, is the simplest way to limit it.
+- On the Trento side, each user has a set of abilities. On the demo, my user has five: `all:cluster_checks_execution`, `all:host_checks_execution`, `all:cluster_checks_selection`, `all:host_checks_selection` and `all:checks_customization`. A dedicated Trento user for the agent with only the abilities you want, and a token with an expiration date, is the simplest way to limit it.
 
 ## Troubleshooting
 
