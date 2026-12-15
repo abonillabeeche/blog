@@ -50,8 +50,9 @@ audit log there is. Its icon is exactly that, a green five-bar gate, and it has 
 change in our lab for a few weeks. If you have ever tried to explain an audit finding with *"someone, at some point,
 probably through the UI"*, you know why we wanted something that keeps count.
 
-> [!NOTE] A prototype
-> Rancher Audit Trail is a prototype. Names, charts and APIs can change, and nothing here is a product
+> [!NOTE] Experimental: Early Access Program
+> Rancher Audit Trail is experimental, available through the Early Access Program. Names, charts and APIs can
+> change, and nothing here is a product
 > announcement or a support statement. What follows is what we built, measured and learned.
 
 ## How it works
