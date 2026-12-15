@@ -1,0 +1,25 @@
+#!/bin/zsh
+# Trento token and the Trento MCP server (profile trento)
+bad=0; f=${KIT_LAB_SECRETS[TRENTO_PAT]}
+url=$KIT_LAB_TRENTO_URL/api/v1/profile
+if [ -s "$f" ]; then
+  code=$(curl -s -m 10 -o /dev/null -w '%{http_code}' \
+    -H "Authorization: Bearer $(<$f)" "$url")
+  if [ "$code" = 200 ]; then echo "Trento token|valid"
+  else
+    echo "Trento token|HTTP $code (Trento > Profile > Access Tokens)"
+    bad=1
+  fi
+else echo "Trento token|none ($f)"; bad=1; fi
+
+ping='{"jsonrpc":"2.0","id":1,"method":"ping"}'
+code=$(curl -s -m 5 -o /dev/null -w '%{http_code}' -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d "$ping" $KIT_LAB_TRENTO_MCP)
+if [[ $code == (200|400) ]]; then echo "Trento MCP|up ($KIT_LAB_TRENTO_MCP)"
+else
+  echo "Trento MCP|DOWN (HTTP $code; systemctl status mcp-server-trento)"
+  bad=1
+fi
+exit $bad

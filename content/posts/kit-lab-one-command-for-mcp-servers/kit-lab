@@ -1,0 +1,206 @@
+#!/bin/zsh
+# kit-lab: run kit (https://github.com/mark3labs/kit) with one named profile per MCP setup.
+#   kit-lab <profile> "question"    ask once
+#   kit-lab <profile>               interactive chat
+#   kit-lab <profile> -c "answer"   continue the last chat of that profile
+#   kit-lab list | help [p] | tools <p> | check | new <p> | renew-token | completion | version
+#
+# Layout (KIT_LAB_HOME, default: the folder above this script, following symlinks):
+#   kit-lab.conf      settings (model, gateway, URLs) and the secret files, no secret values
+#   profiles/<p>.yml  kit config; header lines "# kit-lab: <description>" and "# example: <command>"
+#   prompts/<p>.txt   system prompt of the profile
+#   check.d/*         optional extra checks for "kit-lab check" (print "label|status", exit 1 if down)
+#   sessions/<p>/     chat history of each profile
+emulate -L zsh
+setopt pipefail extended_glob
+VERSION=2.1.1
+K=${KIT_LAB_HOME:-${0:A:h:h}}
+KIT=${KIT_LAB_KIT:-$(command -v kit || echo ~/.local/bin/kit)}
+typeset -gA KIT_LAB_SECRETS
+[ -f $K/kit-lab.conf ] || { echo "kit-lab: missing $K/kit-lab.conf" >&2; exit 1; }
+source $K/kit-lab.conf
+export ${(M)${(k)parameters}:#KIT_LAB_*~KIT_LAB_SECRETS}
+
+# colours only on a terminal
+if [ -t 1 ]; then B=$'\e[1m' G=$'\e[32m' R=$'\e[31m' C=$'\e[36m' N=$'\e[0m'; else B= G= R= C= N=; fi
+
+profiles() { print -l $K/profiles/*.yml(N:t:r) | sort; }
+need_profile() {
+  [ -n "$1" ] && [ -f $K/profiles/$1.yml ] && return
+  echo "kit-lab: unknown profile '$1'" >&2
+  echo "profiles: $(profiles | tr '\n' ' ')" >&2
+  exit 1
+}
+desc() { sed -n 's/^# kit-lab: //p' $K/profiles/$1.yml | head -1; }
+examples() { sed -n 's/^# example: //p' $K/profiles/$1.yml; }
+
+# export only the secrets this profile uses (${env://NAME} in its yml);
+# stop with a clear error if one is missing
+load_secrets() {
+  local yml=$K/profiles/$1.yml name file
+  local names=$(grep -v '^[[:space:]]*#' $yml | grep -o 'env://[A-Za-z0-9_]*')
+  for name in ${(u)${(f)names//env:\/\//}}; do
+    [[ $name == (KIT_LAB_*|LIZ_MCP_*) ]] && continue
+    file=${KIT_LAB_SECRETS[$name]}
+    if [ -z "$file" ]; then
+      echo "kit-lab: profile '$1' uses \${env://$name}" >&2
+      echo "but kit-lab.conf has no file for it" >&2; exit 1
+    fi
+    if [ ! -s "$file" ]; then
+      echo "kit-lab: profile '$1' needs $name" >&2
+      echo "but $file is missing or empty" >&2; exit 1
+    fi
+    export $name="$(<$file)"
+  done
+}
+
+usage() {
+cat <<EOT
+${B}kit-lab${N} $VERSION - ask your MCP tools questions in plain English (kit + $KIT_LAB_MODEL)
+
+${B}Usage:${N}
+  kit-lab <profile> "question"      ask once and print the answer
+  kit-lab <profile>                 open a chat (type your questions; Ctrl-C to leave)
+  kit-lab <profile> -c "answer"     continue the last chat of that profile (e.g. "Yes, apply it.")
+  kit-lab <profile> -r              pick an older chat of that profile
+
+  kit-lab list                      profiles and what each one reaches
+  kit-lab help <profile>            example questions for one profile
+  kit-lab tools <profile>           the MCP tools of a profile (no model needed)
+  kit-lab check                     is everything up? exit code 1 if something is down
+  kit-lab new <name>                create a profile + prompt from a template
+  kit-lab renew-token               run the token renewal hook (bin/kit-lab-renew-token)
+  kit-lab completion                zsh completion (add to ~/.zshrc: eval "\$(kit-lab completion)")
+  kit-lab version                   kit-lab, kit and model versions
+
+${B}kit options go after the profile:${N}
+  --no-session        do not save the chat         --json      print tool calls and results as JSON
+  --debug             show why a tool did not load (prints tokens too: do not share the output)
+  -m <provider/model> other model for one command, e.g. -m openai/gpt-oss-120b
+
+${B}Tips:${N}
+  - Name the cluster, SID or namespace in the question; it is faster and more exact.
+  - Each profile keeps its own chats, so -c never continues the wrong topic.
+
+Settings: ${K/#$HOME/~}/kit-lab.conf
+EOT
+echo; echo "${B}Profiles:${N}"; for p in $(profiles); do printf "  ${C}%-13s${N} %s\n" $p "$(desc $p)"; done
+}
+
+completion() {
+cat <<EOT
+_kit_lab() {
+  local -a cmds profs
+  profs=(${K/#$HOME/\$HOME}/profiles/*.yml(N:t:r))
+  cmds=(list check tools new help renew-token completion version)
+  if (( CURRENT == 2 )); then _describe 'profile' profs; _describe 'command' cmds
+  elif (( CURRENT == 3 )) && [[ \$words[2] == (help|tools) ]]; then _describe 'profile' profs
+  else _arguments '*:: :->args' '-c[continue the last chat]' '-r[pick an older chat]' \\
+       '--no-session[do not save the chat]' '--json[print tool calls as JSON]' '--debug[debug output]' '-m[model]:model:'
+  fi
+}
+compdef _kit_lab kit-lab
+EOT
+}
+
+# check: model gateway + model + every check.d script; exit 1 if anything is down
+check() {
+  local bad=0 code r line f key
+  show() { local s=${1#*|}; [[ $s == (up*|valid*) ]] && printf "%-16s: ${G}%s${N}\n" "${1%%|*}" "$s" || printf "%-16s: ${R}%s${N}\n" "${1%%|*}" "$s"; }
+  key=${KIT_LAB_SECRETS[LLM_KEY]}; key=$([ -s "$key" ] && <$key)
+  code=$(curl -s -m 5 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $key" $KIT_LAB_LLM_URL/models)
+  [ "$code" = 200 ] && show "model gateway|up" || { show "model gateway|DOWN (HTTP $code from $KIT_LAB_LLM_URL)"; bad=1; }
+  r=$(curl -s -m 30 -H "Authorization: Bearer $key" -H 'Content-Type: application/json' \
+      -d "{\"model\":\"${KIT_LAB_MODEL#*/}\",\"messages\":[{\"role\":\"user\",\"content\":\"say ok\"}],\"max_tokens\":5}" $KIT_LAB_LLM_URL/chat/completions \
+      | python3 -c 'import json,sys
+try: d=json.load(sys.stdin); print("up" if d.get("choices") else "DOWN: "+str(d.get("error",d))[:90])
+except Exception as e: print("DOWN:", e)')
+  [ "$r" = up ] && show "model|up (${KIT_LAB_MODEL#*/})" || { show "model|${KIT_LAB_MODEL#*/} $r"; bad=1; }
+  for f in $K/check.d/*(N.x); do
+    ( source $f ) | while IFS= read -r line; do show "$line"; done || bad=1
+  done
+  return $bad
+}
+
+new_profile() {
+  local p=$1
+  [ -n "$p" ] || { echo "usage: kit-lab new <name>" >&2; exit 1; }
+  [[ $p == [a-z0-9-]## ]] || { echo "use lower-case letters, digits and '-' only" >&2; exit 1; }
+  [ -f $K/profiles/$p.yml ] && { echo "profile '$p' already exists" >&2; exit 1; }
+  cat > $K/profiles/$p.yml <<EOT
+# kit-lab: describe what this profile reaches and as which account
+# example: kit-lab $p "a question this profile answers well"
+system-prompt: $K/prompts/$p.txt
+model: "\${env://KIT_LAB_MODEL}"
+provider-url: "\${env://KIT_LAB_LLM_URL}"
+provider-api-key: "\${env://LLM_KEY}"
+no-core-tools: true     # MCP tools only: no shell, no file editing
+no-skills: true         # do not load agent skills from your home folder
+mcpServers:
+  # local (stdio) server: use full paths, kit does not expand ~
+  example:
+    type: local
+    command: ["/full/path/to/mcp-server", "--stdio"]
+  # remote (HTTP) server with a token: add EXAMPLE_TOKEN and its file to KIT_LAB_SECRETS in kit-lab.conf
+  # example-remote:
+  #   type: remote
+  #   url: https://server.example.com/mcp
+  #   noOAuth: true
+  #   headers:
+  #     - "Authorization: Bearer \${env://EXAMPLE_TOKEN}"
+EOT
+  cat > $K/prompts/$p.txt <<'EOT'
+You are an operations assistant. Use only the MCP tools. Keep going until you can answer, then end with a short, plain answer.
+Before any change, describe what you will do and wait for the user to confirm.
+EOT
+  echo "created ${K/#$HOME/~}/profiles/$p.yml and ${K/#$HOME/~}/prompts/$p.txt"
+  echo "next: edit mcpServers in the profile, then run: kit-lab tools $p"
+}
+
+case "$1" in
+  ""|help|-h|--help)
+    if [ -n "$2" ]; then
+      need_profile $2
+      echo "${B}$2${N}: $(desc $2)"; echo; echo "${B}Examples:${N}"; examples $2 | sed 's/^/  /'; exit 0
+    fi
+    usage; exit 0 ;;
+  version|--version)
+    echo "kit-lab $VERSION"; $KIT --version 2>/dev/null; echo "model: $KIT_LAB_MODEL via $KIT_LAB_LLM_URL"; exit 0 ;;
+  list)
+    for p in $(profiles); do printf "${C}%-13s${N} %s\n" $p "$(desc $p)"; done; exit 0 ;;
+  check)
+    check; exit $? ;;
+  tools)
+    need_profile "$2"; load_secrets $2
+    export LIZ_MCP_PROGRESS_FILE=${LIZ_MCP_PROGRESS_FILE:-/dev/null} LIZ_MCP_TIMEOUT=${LIZ_MCP_TIMEOUT:-300}
+    uv run -q --no-project --with pyyaml python3 $K/bin/mcp-tools.py $K/profiles/$2.yml "${@:3}"; exit $? ;;
+  new)
+    new_profile "$2"; exit $? ;;
+  completion)
+    completion; exit 0 ;;
+  renew-token)
+    [ -x $K/bin/kit-lab-renew-token ] || { echo "no hook: create $K/bin/kit-lab-renew-token" >&2; exit 1; }
+    source $K/bin/kit-lab-renew-token; exit $? ;;
+esac
+
+p=$1; shift
+need_profile $p
+load_secrets $p
+# one folder per profile, so "-c" continues the right chat
+mkdir -p $K/sessions/$p && cd $K/sessions/$p
+case $p in
+  liz*)
+    # liz-mcp writes what Liz is doing to this file; kit does not show it, so print it here
+    export LIZ_MCP_PROGRESS_FILE=$K/sessions/$p/progress.log LIZ_MCP_TIMEOUT=${LIZ_MCP_TIMEOUT:-300}
+    : > $LIZ_MCP_PROGRESS_FILE
+    interactive=1; for a in "$@"; do case $a in -*) ;; *) interactive=0 ;; esac; done
+    if [ $interactive = 1 ]; then
+      echo "Liz progress: tail -f $LIZ_MCP_PROGRESS_FILE   (in another terminal)" >&2
+    else
+      tail -n +1 -f $LIZ_MCP_PROGRESS_FILE | sed -u 's/^/  [liz] /' >&2 &
+      tailpid=$!
+      $KIT --config $K/profiles/$p.yml "$@"; rc=$?
+      kill $tailpid 2>/dev/null; exit $rc
+    fi ;;
+esac
+exec $KIT --config $K/profiles/$p.yml "$@"

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" font-family="Helvetica, Arial, sans-serif">
+  <title>How kit, the Trento MCP server and Trento Server connect</title>
+  <rect width="1200" height="470" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#30ba78"/>
+    </marker>
+  </defs>
+
+  <!-- SLES box -->
+  <rect x="20" y="40" width="640" height="300" rx="14" fill="#f2f8f5" stroke="#30ba78" stroke-width="2"/>
+  <text x="40" y="74" font-size="22" font-weight="bold" fill="#0c322c">SLES for SAP 16.1 (or SLES 16.1) server</text>
+
+  <rect x="45" y="100" width="250" height="150" rx="10" fill="#ffffff" stroke="#0c322c" stroke-width="1.5"/>
+  <text x="170" y="135" font-size="22" font-weight="bold" text-anchor="middle" fill="#0c322c">kit</text>
+  <text x="170" y="165" font-size="16" text-anchor="middle" fill="#333">AI agent in the terminal</text>
+  <text x="170" y="190" font-size="16" text-anchor="middle" fill="#333">you type a question</text>
+  <text x="170" y="215" font-size="15" text-anchor="middle" fill="#666">package: kit</text>
+
+  <rect x="385" y="100" width="250" height="150" rx="10" fill="#ffffff" stroke="#0c322c" stroke-width="1.5"/>
+  <text x="510" y="135" font-size="20" font-weight="bold" text-anchor="middle" fill="#0c322c">mcp-server-trento</text>
+  <text x="510" y="165" font-size="16" text-anchor="middle" fill="#333">systemd service</text>
+  <text x="510" y="190" font-size="16" text-anchor="middle" fill="#333">port 5000, --stateless</text>
+  <text x="510" y="215" font-size="15" text-anchor="middle" fill="#666">35 tools from the Trento API</text>
+
+  <line x1="297" y1="175" x2="381" y2="175" stroke="#30ba78" stroke-width="3" marker-end="url(#a)"/>
+  <text x="339" y="160" font-size="14" text-anchor="middle" fill="#0c322c">MCP</text>
+  <text x="339" y="200" font-size="13" text-anchor="middle" fill="#666">+ token</text>
+
+  <text x="45" y="290" font-size="15" fill="#333">kit sends your Trento personal access token with every tool call.</text>
+  <text x="45" y="314" font-size="15" fill="#333">The MCP server passes it on, so Trento checks your permissions.</text>
+
+  <!-- Trento box -->
+  <rect x="760" y="40" width="420" height="300" rx="14" fill="#f4f6fb" stroke="#2453ff" stroke-width="2"/>
+  <text x="780" y="74" font-size="22" font-weight="bold" fill="#0c322c">Trento Server</text>
+  <text x="780" y="104" font-size="16" fill="#333">web console + API (https)</text>
+  <text x="780" y="140" font-size="16" fill="#333">• hosts, clusters, SAP systems,</text>
+  <text x="800" y="164" font-size="16" fill="#333">HANA databases</text>
+  <text x="780" y="192" font-size="16" fill="#333">• checks and their results</text>
+  <text x="780" y="220" font-size="16" fill="#333">• activity log, software updates</text>
+  <text x="780" y="260" font-size="15" fill="#666">Trento agents on each SAP host</text>
+  <text x="780" y="284" font-size="15" fill="#666">report to it (not changed here)</text>
+
+  <line x1="637" y1="175" x2="756" y2="175" stroke="#30ba78" stroke-width="3" marker-end="url(#a)"/>
+  <text x="697" y="160" font-size="14" text-anchor="middle" fill="#0c322c">HTTPS</text>
+  <text x="697" y="200" font-size="13" text-anchor="middle" fill="#666">REST API</text>
+
+  <!-- model -->
+  <rect x="45" y="380" width="250" height="70" rx="10" fill="#fff8e6" stroke="#c48a00" stroke-width="1.5"/>
+  <text x="170" y="410" font-size="17" font-weight="bold" text-anchor="middle" fill="#0c322c">Language model</text>
+  <text x="170" y="434" font-size="14" text-anchor="middle" fill="#666">OpenAI-compatible endpoint</text>
+  <line x1="170" y1="252" x2="170" y2="376" stroke="#c48a00" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="320" y="410" font-size="15" fill="#333">The model reads the question and the tool results and writes the answer.</text>
+  <text x="320" y="434" font-size="15" fill="#333">It never connects to Trento itself.</text>
+</svg>

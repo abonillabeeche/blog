@@ -1,0 +1,218 @@
+<svg class="rich-terminal" viewBox="0 0 1592 1026.0" xmlns="http://www.w3.org/2000/svg">
+    <!-- Generated with Rich https://www.textualize.io -->
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .terminal-2435669332-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .terminal-2435669332-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .terminal-2435669332-r1 { fill: #98a84b;font-weight: bold }
+.terminal-2435669332-r2 { fill: #c5c8c6 }
+.terminal-2435669332-r3 { fill: #68a0b3;font-weight: bold }
+.terminal-2435669332-r4 { fill: #c5c8c6;font-weight: bold }
+.terminal-2435669332-r5 { fill: #d0b344 }
+    </style>
+
+    <defs>
+    <clipPath id="terminal-2435669332-clip-terminal">
+      <rect x="0" y="0" width="1572.8" height="975.0" />
+    </clipPath>
+    <clipPath id="terminal-2435669332-line-0">
+    <rect x="0" y="1.5" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-1">
+    <rect x="0" y="25.9" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-2">
+    <rect x="0" y="50.3" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-3">
+    <rect x="0" y="74.7" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-4">
+    <rect x="0" y="99.1" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-5">
+    <rect x="0" y="123.5" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-6">
+    <rect x="0" y="147.9" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-7">
+    <rect x="0" y="172.3" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-8">
+    <rect x="0" y="196.7" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-9">
+    <rect x="0" y="221.1" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-10">
+    <rect x="0" y="245.5" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-11">
+    <rect x="0" y="269.9" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-12">
+    <rect x="0" y="294.3" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-13">
+    <rect x="0" y="318.7" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-14">
+    <rect x="0" y="343.1" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-15">
+    <rect x="0" y="367.5" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-16">
+    <rect x="0" y="391.9" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-17">
+    <rect x="0" y="416.3" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-18">
+    <rect x="0" y="440.7" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-19">
+    <rect x="0" y="465.1" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-20">
+    <rect x="0" y="489.5" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-21">
+    <rect x="0" y="513.9" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-22">
+    <rect x="0" y="538.3" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-23">
+    <rect x="0" y="562.7" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-24">
+    <rect x="0" y="587.1" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-25">
+    <rect x="0" y="611.5" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-26">
+    <rect x="0" y="635.9" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-27">
+    <rect x="0" y="660.3" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-28">
+    <rect x="0" y="684.7" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-29">
+    <rect x="0" y="709.1" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-30">
+    <rect x="0" y="733.5" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-31">
+    <rect x="0" y="757.9" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-32">
+    <rect x="0" y="782.3" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-33">
+    <rect x="0" y="806.7" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-34">
+    <rect x="0" y="831.1" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-35">
+    <rect x="0" y="855.5" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-36">
+    <rect x="0" y="879.9" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-37">
+    <rect x="0" y="904.3" width="1573.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2435669332-line-38">
+    <rect x="0" y="928.7" width="1573.8" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1590" height="1024" rx="8"/><text class="terminal-2435669332-title" fill="#c5c8c6" text-anchor="middle" x="795" y="27">kit-lab&#160;tools&#160;trento</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#terminal-2435669332-clip-terminal)">
+    
+    <g class="terminal-2435669332-matrix">
+    <text class="terminal-2435669332-r1" x="0" y="20" textLength="12.2" clip-path="url(#terminal-2435669332-line-0)">$</text><text class="terminal-2435669332-r2" x="12.2" y="20" textLength="256.2" clip-path="url(#terminal-2435669332-line-0)">&#160;kit-lab&#160;tools&#160;trento</text><text class="terminal-2435669332-r2" x="1573.8" y="20" textLength="12.2" clip-path="url(#terminal-2435669332-line-0)">
+</text><text class="terminal-2435669332-r3" x="0" y="44.4" textLength="73.2" clip-path="url(#terminal-2435669332-line-1)">trento</text><text class="terminal-2435669332-r2" x="73.2" y="44.4" textLength="634.4" clip-path="url(#terminal-2435669332-line-1)">&#160;&#160;mcp-server-trento&#160;1.2.0+git.9.1796648744.6b5df49&#160;&#160;</text><text class="terminal-2435669332-r4" x="707.6" y="44.4" textLength="97.6" clip-path="url(#terminal-2435669332-line-1)">35&#160;tools</text><text class="terminal-2435669332-r2" x="1573.8" y="44.4" textLength="12.2" clip-path="url(#terminal-2435669332-line-1)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="68.8" textLength="24.4" clip-path="url(#terminal-2435669332-line-2)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="68.8" textLength="1500.6" clip-path="url(#terminal-2435669332-line-2)">Ability_index&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Returns&#160;a&#160;comprehensive&#160;list&#160;of&#160;all&#160;abilities&#160;currently&#160;available&#160;in&#160;the&#160;system,</text><text class="terminal-2435669332-r2" x="1573.8" y="68.8" textLength="12.2" clip-path="url(#terminal-2435669332-line-2)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="93.2" textLength="24.4" clip-path="url(#terminal-2435669332-line-3)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="93.2" textLength="1500.6" clip-path="url(#terminal-2435669332-line-3)">About_info&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Returns&#160;general&#160;information&#160;about&#160;the&#160;current&#160;Platform&#160;installation,&#160;including&#160;v</text><text class="terminal-2435669332-r2" x="1573.8" y="93.2" textLength="12.2" clip-path="url(#terminal-2435669332-line-3)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="117.6" textLength="24.4" clip-path="url(#terminal-2435669332-line-4)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="117.6" textLength="1500.6" clip-path="url(#terminal-2435669332-line-4)">ActivityLog_get_activity_log&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;a&#160;paginated&#160;and&#160;filterable&#160;list&#160;of&#160;Activity&#160;Log&#160;entries,&#160;allowing&#160;clie</text><text class="terminal-2435669332-r2" x="1573.8" y="117.6" textLength="12.2" clip-path="url(#terminal-2435669332-line-4)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="142" textLength="24.4" clip-path="url(#terminal-2435669332-line-5)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="142" textLength="1500.6" clip-path="url(#terminal-2435669332-line-5)">Catalog_catalog&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Provides&#160;the&#160;catalog&#160;of&#160;checks&#160;that&#160;can&#160;be&#160;executed&#160;in&#160;the&#160;system&#160;for&#160;improved&#160;r</text><text class="terminal-2435669332-r2" x="1573.8" y="142" textLength="12.2" clip-path="url(#terminal-2435669332-line-5)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="166.4" textLength="24.4" clip-path="url(#terminal-2435669332-line-6)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="166.4" textLength="1500.6" clip-path="url(#terminal-2435669332-line-6)">Catalog_selectable_checks&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Provides&#160;a&#160;list&#160;of&#160;selectable&#160;checks&#160;for&#160;a&#160;specified&#160;group&#160;and&#160;environment,&#160;enab</text><text class="terminal-2435669332-r2" x="1573.8" y="166.4" textLength="12.2" clip-path="url(#terminal-2435669332-line-6)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="190.8" textLength="24.4" clip-path="url(#terminal-2435669332-line-7)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="190.8" textLength="1500.6" clip-path="url(#terminal-2435669332-line-7)">Cluster_list&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;a&#160;comprehensive&#160;list&#160;of&#160;all&#160;Pacemaker&#160;Clusters&#160;discovered&#160;on&#160;the&#160;targe</text><text class="terminal-2435669332-r2" x="1573.8" y="190.8" textLength="12.2" clip-path="url(#terminal-2435669332-line-7)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="215.2" textLength="24.4" clip-path="url(#terminal-2435669332-line-8)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="215.2" textLength="1500.6" clip-path="url(#terminal-2435669332-line-8)">Cluster_request_checks_execution&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Initiates&#160;the&#160;execution&#160;of&#160;the&#160;most&#160;recently&#160;selected&#160;Checks&#160;for&#160;a&#160;specified&#160;clu</text><text class="terminal-2435669332-r2" x="1573.8" y="215.2" textLength="12.2" clip-path="url(#terminal-2435669332-line-8)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="239.6" textLength="24.4" clip-path="url(#terminal-2435669332-line-9)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="239.6" textLength="1500.6" clip-path="url(#terminal-2435669332-line-9)">Database_list_databases&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;a&#160;comprehensive&#160;list&#160;of&#160;all&#160;HANA&#160;Databases&#160;discovered&#160;on&#160;the&#160;target&#160;in</text><text class="terminal-2435669332-r2" x="1573.8" y="239.6" textLength="12.2" clip-path="url(#terminal-2435669332-line-9)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="264" textLength="24.4" clip-path="url(#terminal-2435669332-line-10)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="264" textLength="1500.6" clip-path="url(#terminal-2435669332-line-10)">Execution_index&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Provides&#160;a&#160;paginated&#160;list&#160;of&#160;executions&#160;performed&#160;in&#160;the&#160;system,&#160;supporting&#160;moni</text><text class="terminal-2435669332-r2" x="1573.8" y="264" textLength="12.2" clip-path="url(#terminal-2435669332-line-10)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="288.4" textLength="24.4" clip-path="url(#terminal-2435669332-line-11)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="288.4" textLength="1390.8" clip-path="url(#terminal-2435669332-line-11)">Execution_last&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Provides&#160;details&#160;about&#160;the&#160;most&#160;recent&#160;execution&#160;for&#160;a&#160;specified&#160;group.</text><text class="terminal-2435669332-r2" x="1573.8" y="288.4" textLength="12.2" clip-path="url(#terminal-2435669332-line-11)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="312.8" textLength="24.4" clip-path="url(#terminal-2435669332-line-12)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="312.8" textLength="1476.2" clip-path="url(#terminal-2435669332-line-12)">Execution_show&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Provides&#160;detailed&#160;information&#160;about&#160;a&#160;specific&#160;execution&#160;identified&#160;by&#160;its&#160;ID.</text><text class="terminal-2435669332-r2" x="1573.8" y="312.8" textLength="12.2" clip-path="url(#terminal-2435669332-line-12)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="337.2" textLength="24.4" clip-path="url(#terminal-2435669332-line-13)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="337.2" textLength="1500.6" clip-path="url(#terminal-2435669332-line-13)">HealthOverview_overview&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Returns&#160;an&#160;aggregated&#160;health&#160;overview&#160;of&#160;all&#160;discovered&#160;SAP&#160;Systems&#160;and&#160;their&#160;co</text><text class="terminal-2435669332-r2" x="1573.8" y="337.2" textLength="12.2" clip-path="url(#terminal-2435669332-line-13)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="361.6" textLength="24.4" clip-path="url(#terminal-2435669332-line-14)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="361.6" textLength="1500.6" clip-path="url(#terminal-2435669332-line-14)">Host_list&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;a&#160;comprehensive&#160;list&#160;of&#160;all&#160;hosts&#160;discovered&#160;on&#160;the&#160;target&#160;infrastruct</text><text class="terminal-2435669332-r2" x="1573.8" y="361.6" textLength="12.2" clip-path="url(#terminal-2435669332-line-14)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="386" textLength="24.4" clip-path="url(#terminal-2435669332-line-15)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="386" textLength="1500.6" clip-path="url(#terminal-2435669332-line-15)">Host_query_metrics&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Executes&#160;an&#160;arbitrary&#160;PromQL&#160;query&#160;against&#160;Prometheus,&#160;automatically&#160;injecting&#160;t</text><text class="terminal-2435669332-r2" x="1573.8" y="386" textLength="12.2" clip-path="url(#terminal-2435669332-line-15)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="410.4" textLength="24.4" clip-path="url(#terminal-2435669332-line-16)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="410.4" textLength="1500.6" clip-path="url(#terminal-2435669332-line-16)">Host_request_checks_execution&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Initiates&#160;the&#160;execution&#160;of&#160;the&#160;most&#160;recently&#160;selected&#160;Checks&#160;for&#160;a&#160;specified&#160;hos</text><text class="terminal-2435669332-r2" x="1573.8" y="410.4" textLength="12.2" clip-path="url(#terminal-2435669332-line-16)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="434.8" textLength="24.4" clip-path="url(#terminal-2435669332-line-17)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="434.8" textLength="1500.6" clip-path="url(#terminal-2435669332-line-17)">Operation_index&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Provides&#160;a&#160;paginated&#160;list&#160;of&#160;operations&#160;performed&#160;in&#160;the&#160;system,&#160;allowing&#160;for&#160;ea</text><text class="terminal-2435669332-r2" x="1573.8" y="434.8" textLength="12.2" clip-path="url(#terminal-2435669332-line-17)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="459.2" textLength="24.4" clip-path="url(#terminal-2435669332-line-18)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="459.2" textLength="1500.6" clip-path="url(#terminal-2435669332-line-18)">Operation_show&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Provides&#160;detailed&#160;information&#160;about&#160;a&#160;specific&#160;operation&#160;identified&#160;by&#160;its&#160;UUID.</text><text class="terminal-2435669332-r2" x="1573.8" y="459.2" textLength="12.2" clip-path="url(#terminal-2435669332-line-18)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="483.6" textLength="24.4" clip-path="url(#terminal-2435669332-line-19)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="483.6" textLength="1500.6" clip-path="url(#terminal-2435669332-line-19)">Profile_show&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Returns&#160;the&#160;profile&#160;information&#160;of&#160;the&#160;currently&#160;authenticated&#160;user,&#160;supporting&#160;</text><text class="terminal-2435669332-r2" x="1573.8" y="483.6" textLength="12.2" clip-path="url(#terminal-2435669332-line-19)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="508" textLength="24.4" clip-path="url(#terminal-2435669332-line-20)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="508" textLength="1500.6" clip-path="url(#terminal-2435669332-line-20)">Prometheus_exporters_status&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Returns&#160;the&#160;status&#160;of&#160;Prometheus&#160;exporters&#160;for&#160;a&#160;specific&#160;host,&#160;identified&#160;by&#160;it</text><text class="terminal-2435669332-r2" x="1573.8" y="508" textLength="12.2" clip-path="url(#terminal-2435669332-line-20)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="532.4" textLength="24.4" clip-path="url(#terminal-2435669332-line-21)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="532.4" textLength="1500.6" clip-path="url(#terminal-2435669332-line-21)">Prometheus_targets&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;a&#160;list&#160;of&#160;Prometheus&#160;exporter&#160;targets&#160;in&#160;the&#160;Http&#160;Discovery&#160;format,&#160;su</text><text class="terminal-2435669332-r2" x="1573.8" y="532.4" textLength="12.2" clip-path="url(#terminal-2435669332-line-21)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="556.8" textLength="24.4" clip-path="url(#terminal-2435669332-line-22)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="556.8" textLength="1500.6" clip-path="url(#terminal-2435669332-line-22)">SapSystem_list&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;a&#160;comprehensive&#160;list&#160;of&#160;all&#160;SAP&#160;Systems&#160;discovered&#160;on&#160;the&#160;target&#160;infra</text><text class="terminal-2435669332-r2" x="1573.8" y="556.8" textLength="12.2" clip-path="url(#terminal-2435669332-line-22)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="581.2" textLength="24.4" clip-path="url(#terminal-2435669332-line-23)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="581.2" textLength="1500.6" clip-path="url(#terminal-2435669332-line-23)">Settings_get_activity_log_settings&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;the&#160;current&#160;configuration&#160;for&#160;the&#160;Activity&#160;Log,&#160;including&#160;retention&#160;pe</text><text class="terminal-2435669332-r2" x="1573.8" y="581.2" textLength="12.2" clip-path="url(#terminal-2435669332-line-23)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="605.6" textLength="24.4" clip-path="url(#terminal-2435669332-line-24)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="605.6" textLength="1500.6" clip-path="url(#terminal-2435669332-line-24)">Settings_get_alerting_settings&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;the&#160;current&#160;configuration&#160;for&#160;alerting&#160;in&#160;Trento,&#160;including&#160;notificati</text><text class="terminal-2435669332-r2" x="1573.8" y="605.6" textLength="12.2" clip-path="url(#terminal-2435669332-line-24)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="630" textLength="24.4" clip-path="url(#terminal-2435669332-line-25)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="630" textLength="1500.6" clip-path="url(#terminal-2435669332-line-25)">Settings_get_api_key_settings&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;the&#160;current&#160;settings&#160;for&#160;API&#160;key&#160;generation,&#160;including&#160;expiration&#160;and&#160;</text><text class="terminal-2435669332-r2" x="1573.8" y="630" textLength="12.2" clip-path="url(#terminal-2435669332-line-25)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="654.4" textLength="24.4" clip-path="url(#terminal-2435669332-line-26)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="654.4" textLength="1500.6" clip-path="url(#terminal-2435669332-line-26)">Settings_get_checks_frequency_settings&#160;&#160;&#160;&#160;&#160;Retrieves&#160;whether&#160;and&#160;how&#160;often&#160;the&#160;checks&#160;run&#160;periodically&#160;on&#160;every&#160;target,&#160;suc</text><text class="terminal-2435669332-r2" x="1573.8" y="654.4" textLength="12.2" clip-path="url(#terminal-2435669332-line-26)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="678.8" textLength="24.4" clip-path="url(#terminal-2435669332-line-27)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="678.8" textLength="1500.6" clip-path="url(#terminal-2435669332-line-27)">Settings_get_public_keys&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;all&#160;uploaded&#160;public&#160;keys&#160;for&#160;secure&#160;authentication&#160;and&#160;integration,&#160;su</text><text class="terminal-2435669332-r2" x="1573.8" y="678.8" textLength="12.2" clip-path="url(#terminal-2435669332-line-27)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="703.2" textLength="24.4" clip-path="url(#terminal-2435669332-line-28)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="703.2" textLength="1500.6" clip-path="url(#terminal-2435669332-line-28)">Settings_get_smlm_settings&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;the&#160;saved&#160;configuration&#160;and&#160;credentials&#160;for&#160;SUSE&#160;Multi-Linux&#160;Manager&#160;i</text><text class="terminal-2435669332-r2" x="1573.8" y="703.2" textLength="12.2" clip-path="url(#terminal-2435669332-line-28)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="727.6" textLength="24.4" clip-path="url(#terminal-2435669332-line-29)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="727.6" textLength="1500.6" clip-path="url(#terminal-2435669332-line-29)">Settings_test_alerting_settings&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Sends&#160;a&#160;test&#160;email&#160;using&#160;the&#160;currently&#160;saved&#160;alerting&#160;settings,&#160;supporting&#160;valid</text><text class="terminal-2435669332-r2" x="1573.8" y="727.6" textLength="12.2" clip-path="url(#terminal-2435669332-line-29)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="752" textLength="24.4" clip-path="url(#terminal-2435669332-line-30)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="752" textLength="1500.6" clip-path="url(#terminal-2435669332-line-30)">Settings_test_smlm_settings&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Tests&#160;the&#160;connection&#160;to&#160;SUSE&#160;Multi-Linux&#160;Manager&#160;using&#160;the&#160;currently&#160;saved&#160;crede</text><text class="terminal-2435669332-r2" x="1573.8" y="752" textLength="12.2" clip-path="url(#terminal-2435669332-line-30)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="776.4" textLength="24.4" clip-path="url(#terminal-2435669332-line-31)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="776.4" textLength="1500.6" clip-path="url(#terminal-2435669332-line-31)">Smlm_errata_details&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;detailed&#160;information&#160;for&#160;a&#160;specified&#160;advisory,&#160;including&#160;CVEs,&#160;bug&#160;fix</text><text class="terminal-2435669332-r2" x="1573.8" y="776.4" textLength="12.2" clip-path="url(#terminal-2435669332-line-31)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="800.8" textLength="24.4" clip-path="url(#terminal-2435669332-line-32)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="800.8" textLength="1500.6" clip-path="url(#terminal-2435669332-line-32)">Smlm_patches_for_packages&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;all&#160;relevant&#160;patches&#160;that&#160;are&#160;covered&#160;by&#160;package&#160;upgrades&#160;in&#160;SUSE&#160;Mult</text><text class="terminal-2435669332-r2" x="1573.8" y="800.8" textLength="12.2" clip-path="url(#terminal-2435669332-line-32)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="825.2" textLength="24.4" clip-path="url(#terminal-2435669332-line-33)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="825.2" textLength="1500.6" clip-path="url(#terminal-2435669332-line-33)">Smlm_software_updates&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;all&#160;available&#160;relevant&#160;patches&#160;and&#160;upgradable&#160;packages&#160;for&#160;a&#160;specified</text><text class="terminal-2435669332-r2" x="1573.8" y="825.2" textLength="12.2" clip-path="url(#terminal-2435669332-line-33)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="849.6" textLength="24.4" clip-path="url(#terminal-2435669332-line-34)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="849.6" textLength="1500.6" clip-path="url(#terminal-2435669332-line-34)">Users_index&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Retrieves&#160;a&#160;comprehensive&#160;list&#160;of&#160;all&#160;users&#160;currently&#160;registered&#160;in&#160;the&#160;system,&#160;</text><text class="terminal-2435669332-r2" x="1573.8" y="849.6" textLength="12.2" clip-path="url(#terminal-2435669332-line-34)">
+</text><text class="terminal-2435669332-r5" x="24.4" y="874" textLength="24.4" clip-path="url(#terminal-2435669332-line-35)">*&#160;</text><text class="terminal-2435669332-r2" x="48.8" y="874" textLength="1500.6" clip-path="url(#terminal-2435669332-line-35)">Users_show&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Returns&#160;detailed&#160;information&#160;about&#160;a&#160;specific&#160;user,&#160;identified&#160;by&#160;their&#160;unique&#160;I</text><text class="terminal-2435669332-r2" x="1573.8" y="874" textLength="12.2" clip-path="url(#terminal-2435669332-line-35)">
+</text><text class="terminal-2435669332-r2" x="0" y="898.4" textLength="1415.2" clip-path="url(#terminal-2435669332-line-36)">&#160;&#160;&#160;&#160;info&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Show&#160;API&#160;metadata:&#160;title,&#160;version,&#160;description,&#160;and&#160;terms&#160;of&#160;service.</text><text class="terminal-2435669332-r2" x="1573.8" y="898.4" textLength="12.2" clip-path="url(#terminal-2435669332-line-36)">
+</text><text class="terminal-2435669332-r2" x="1573.8" y="922.8" textLength="12.2" clip-path="url(#terminal-2435669332-line-37)">
+</text><text class="terminal-2435669332-r5" x="0" y="947.2" textLength="12.2" clip-path="url(#terminal-2435669332-line-38)">*</text><text class="terminal-2435669332-r2" x="12.2" y="947.2" textLength="597.8" clip-path="url(#terminal-2435669332-line-38)">&#160;=&#160;the&#160;server&#160;does&#160;not&#160;mark&#160;the&#160;tool&#160;as&#160;read-only</text><text class="terminal-2435669332-r2" x="1573.8" y="947.2" textLength="12.2" clip-path="url(#terminal-2435669332-line-38)">
+</text><text class="terminal-2435669332-r2" x="1573.8" y="971.6" textLength="12.2" clip-path="url(#terminal-2435669332-line-39)">
+</text>
+    </g>
+    </g>
+</svg>

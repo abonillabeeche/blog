@@ -1,0 +1,20 @@
+# kit-lab: Trento (SAP landscape): hosts, clusters, SAP systems, checks
+# example: kit-lab trento "Which SAP systems need attention?"
+# example: kit-lab trento "Why is HANA system replication failing for SID HDD?"
+# example: kit-lab trento "Which hosts are not saptune compliant?"
+# example: kit-lab trento "Run the selected checks on the HANA cluster of SID HDD."
+# example: kit-lab trento -c "Yes, run them."
+system-prompt: /home/<you>/kit-lab/prompts/trento.txt
+model: "${env://KIT_LAB_MODEL}"
+provider-url: "${env://KIT_LAB_LLM_URL}"
+provider-api-key: "${env://LLM_KEY}"
+no-core-tools: true
+no-skills: true
+mcpServers:
+  trento:
+    type: remote
+    url: "${env://KIT_LAB_TRENTO_MCP}"
+    # the token below is the login; without noOAuth, kit tries OAuth and fails
+    noOAuth: true
+    headers:
+      - "Authorization: Bearer ${env://TRENTO_PAT}"

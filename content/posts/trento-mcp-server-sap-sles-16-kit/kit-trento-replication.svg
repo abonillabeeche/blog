@@ -1,0 +1,438 @@
+<svg class="rich-terminal" viewBox="0 0 1409 2368.0" xmlns="http://www.w3.org/2000/svg">
+    <!-- Generated with Rich https://www.textualize.io -->
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .terminal-2779909086-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .terminal-2779909086-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .terminal-2779909086-r1 { fill: #c5c8c6 }
+.terminal-2779909086-r2 { fill: #ff8800;font-weight: bold }
+.terminal-2779909086-r3 { fill: #ff8800 }
+.terminal-2779909086-r4 { fill: #505050 }
+.terminal-2779909086-r5 { fill: #808080 }
+    </style>
+
+    <defs>
+    <clipPath id="terminal-2779909086-clip-terminal">
+      <rect x="0" y="0" width="1389.8" height="2317.0" />
+    </clipPath>
+    <clipPath id="terminal-2779909086-line-0">
+    <rect x="0" y="1.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-1">
+    <rect x="0" y="25.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-2">
+    <rect x="0" y="50.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-3">
+    <rect x="0" y="74.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-4">
+    <rect x="0" y="99.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-5">
+    <rect x="0" y="123.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-6">
+    <rect x="0" y="147.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-7">
+    <rect x="0" y="172.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-8">
+    <rect x="0" y="196.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-9">
+    <rect x="0" y="221.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-10">
+    <rect x="0" y="245.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-11">
+    <rect x="0" y="269.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-12">
+    <rect x="0" y="294.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-13">
+    <rect x="0" y="318.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-14">
+    <rect x="0" y="343.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-15">
+    <rect x="0" y="367.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-16">
+    <rect x="0" y="391.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-17">
+    <rect x="0" y="416.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-18">
+    <rect x="0" y="440.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-19">
+    <rect x="0" y="465.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-20">
+    <rect x="0" y="489.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-21">
+    <rect x="0" y="513.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-22">
+    <rect x="0" y="538.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-23">
+    <rect x="0" y="562.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-24">
+    <rect x="0" y="587.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-25">
+    <rect x="0" y="611.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-26">
+    <rect x="0" y="635.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-27">
+    <rect x="0" y="660.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-28">
+    <rect x="0" y="684.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-29">
+    <rect x="0" y="709.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-30">
+    <rect x="0" y="733.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-31">
+    <rect x="0" y="757.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-32">
+    <rect x="0" y="782.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-33">
+    <rect x="0" y="806.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-34">
+    <rect x="0" y="831.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-35">
+    <rect x="0" y="855.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-36">
+    <rect x="0" y="879.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-37">
+    <rect x="0" y="904.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-38">
+    <rect x="0" y="928.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-39">
+    <rect x="0" y="953.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-40">
+    <rect x="0" y="977.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-41">
+    <rect x="0" y="1001.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-42">
+    <rect x="0" y="1026.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-43">
+    <rect x="0" y="1050.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-44">
+    <rect x="0" y="1075.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-45">
+    <rect x="0" y="1099.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-46">
+    <rect x="0" y="1123.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-47">
+    <rect x="0" y="1148.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-48">
+    <rect x="0" y="1172.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-49">
+    <rect x="0" y="1197.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-50">
+    <rect x="0" y="1221.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-51">
+    <rect x="0" y="1245.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-52">
+    <rect x="0" y="1270.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-53">
+    <rect x="0" y="1294.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-54">
+    <rect x="0" y="1319.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-55">
+    <rect x="0" y="1343.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-56">
+    <rect x="0" y="1367.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-57">
+    <rect x="0" y="1392.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-58">
+    <rect x="0" y="1416.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-59">
+    <rect x="0" y="1441.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-60">
+    <rect x="0" y="1465.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-61">
+    <rect x="0" y="1489.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-62">
+    <rect x="0" y="1514.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-63">
+    <rect x="0" y="1538.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-64">
+    <rect x="0" y="1563.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-65">
+    <rect x="0" y="1587.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-66">
+    <rect x="0" y="1611.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-67">
+    <rect x="0" y="1636.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-68">
+    <rect x="0" y="1660.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-69">
+    <rect x="0" y="1685.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-70">
+    <rect x="0" y="1709.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-71">
+    <rect x="0" y="1733.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-72">
+    <rect x="0" y="1758.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-73">
+    <rect x="0" y="1782.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-74">
+    <rect x="0" y="1807.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-75">
+    <rect x="0" y="1831.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-76">
+    <rect x="0" y="1855.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-77">
+    <rect x="0" y="1880.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-78">
+    <rect x="0" y="1904.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-79">
+    <rect x="0" y="1929.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-80">
+    <rect x="0" y="1953.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-81">
+    <rect x="0" y="1977.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-82">
+    <rect x="0" y="2002.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-83">
+    <rect x="0" y="2026.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-84">
+    <rect x="0" y="2051.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-85">
+    <rect x="0" y="2075.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-86">
+    <rect x="0" y="2099.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-87">
+    <rect x="0" y="2124.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-88">
+    <rect x="0" y="2148.7" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-89">
+    <rect x="0" y="2173.1" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-90">
+    <rect x="0" y="2197.5" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-91">
+    <rect x="0" y="2221.9" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-92">
+    <rect x="0" y="2246.3" width="1390.8" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-2779909086-line-93">
+    <rect x="0" y="2270.7" width="1390.8" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1407" height="2366" rx="8"/><text class="terminal-2779909086-title" fill="#c5c8c6" text-anchor="middle" x="703" y="27">kit&#160;on&#160;SLES&#160;16.1:&#160;why&#160;HANA&#160;system&#160;replication&#160;fails&#160;for&#160;HDD</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#terminal-2779909086-clip-terminal)">
+    
+    <g class="terminal-2779909086-matrix">
+    <text class="terminal-2779909086-r1" x="0" y="20" textLength="1317.6" clip-path="url(#terminal-2779909086-line-0)">$&#160;kit&#160;--config&#160;~/.kit-trento.yml&#160;--no-session&#160;&quot;Why&#160;is&#160;HANA&#160;system&#160;replication&#160;failing&#160;for&#160;SID&#160;HDD?&#160;Show&#160;both</text><text class="terminal-2779909086-r1" x="1390.8" y="20" textLength="12.2" clip-path="url(#terminal-2779909086-line-0)">
+</text><text class="terminal-2779909086-r1" x="0" y="44.4" textLength="1024.8" clip-path="url(#terminal-2779909086-line-1)">&#160;&#160;sites,&#160;their&#160;states,&#160;and&#160;the&#160;result&#160;of&#160;the&#160;last&#160;checks&#160;execution&#160;on&#160;that&#160;cluster.&quot;</text><text class="terminal-2779909086-r1" x="1390.8" y="44.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-1)">
+</text><text class="terminal-2779909086-r2" x="0" y="68.8" textLength="97.6" clip-path="url(#terminal-2779909086-line-2)">▌&#160;○&#160;Info</text><text class="terminal-2779909086-r1" x="1390.8" y="68.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-2)">
+</text><text class="terminal-2779909086-r3" x="0" y="93.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-3)">▌</text><text class="terminal-2779909086-r1" x="12.2" y="93.2" textLength="256.2" clip-path="url(#terminal-2779909086-line-3)">&#160;Model&#160;loaded:&#160;openai</text><text class="terminal-2779909086-r1" x="1390.8" y="93.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-3)">
+</text><text class="terminal-2779909086-r3" x="0" y="117.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-4)">▌</text><text class="terminal-2779909086-r1" x="12.2" y="117.6" textLength="195.2" clip-path="url(#terminal-2779909086-line-4)">&#160;(glm-5.3-flash)</text><text class="terminal-2779909086-r1" x="1390.8" y="117.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-4)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="142" textLength="12.2" clip-path="url(#terminal-2779909086-line-5)">
+</text><text class="terminal-2779909086-r2" x="0" y="166.4" textLength="97.6" clip-path="url(#terminal-2779909086-line-6)">▌&#160;○&#160;Info</text><text class="terminal-2779909086-r1" x="1390.8" y="166.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-6)">
+</text><text class="terminal-2779909086-r3" x="0" y="190.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-7)">▌</text><text class="terminal-2779909086-r1" x="12.2" y="190.8" textLength="256.2" clip-path="url(#terminal-2779909086-line-7)">&#160;Loaded&#160;35&#160;tools&#160;from</text><text class="terminal-2779909086-r1" x="1390.8" y="190.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-7)">
+</text><text class="terminal-2779909086-r3" x="0" y="215.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-8)">▌</text><text class="terminal-2779909086-r1" x="12.2" y="215.2" textLength="146.4" clip-path="url(#terminal-2779909086-line-8)">&#160;MCP&#160;servers</text><text class="terminal-2779909086-r1" x="1390.8" y="215.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-8)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="239.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-9)">
+</text><text class="terminal-2779909086-r2" x="0" y="264" textLength="97.6" clip-path="url(#terminal-2779909086-line-10)">▌&#160;○&#160;Info</text><text class="terminal-2779909086-r1" x="1390.8" y="264" textLength="12.2" clip-path="url(#terminal-2779909086-line-10)">
+</text><text class="terminal-2779909086-r3" x="0" y="288.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-11)">▌</text><text class="terminal-2779909086-r1" x="12.2" y="288.4" textLength="170.8" clip-path="url(#terminal-2779909086-line-11)">&#160;System&#160;Prompt</text><text class="terminal-2779909086-r1" x="1390.8" y="288.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-11)">
+</text><text class="terminal-2779909086-r3" x="0" y="312.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-12)">▌</text><text class="terminal-2779909086-r1" x="12.2" y="312.8" textLength="244" clip-path="url(#terminal-2779909086-line-12)">&#160;loaded:&#160;/home/demo-</text><text class="terminal-2779909086-r1" x="1390.8" y="312.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-12)">
+</text><text class="terminal-2779909086-r3" x="0" y="337.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-13)">▌</text><text class="terminal-2779909086-r1" x="12.2" y="337.2" textLength="231.8" clip-path="url(#terminal-2779909086-line-13)">&#160;admin/.kit-trento-</text><text class="terminal-2779909086-r1" x="1390.8" y="337.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-13)">
+</text><text class="terminal-2779909086-r3" x="0" y="361.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-14)">▌</text><text class="terminal-2779909086-r1" x="12.2" y="361.6" textLength="134.2" clip-path="url(#terminal-2779909086-line-14)">&#160;system.txt</text><text class="terminal-2779909086-r1" x="1390.8" y="361.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-14)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="386" textLength="12.2" clip-path="url(#terminal-2779909086-line-15)">
+</text><text class="terminal-2779909086-r1" x="0" y="410.4" textLength="1354.2" clip-path="url(#terminal-2779909086-line-16)">▌&#160;Why&#160;is&#160;HANA&#160;system&#160;replication&#160;failing&#160;for&#160;SID&#160;HDD?&#160;Show&#160;both&#160;sites,&#160;their&#160;states,&#160;and&#160;the&#160;result&#160;of&#160;the&#160;last</text><text class="terminal-2779909086-r1" x="1390.8" y="410.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-16)">
+</text><text class="terminal-2779909086-r1" x="0" y="434.8" textLength="427" clip-path="url(#terminal-2779909086-line-17)">&#160;&#160;checks&#160;execution&#160;on&#160;that&#160;cluster.</text><text class="terminal-2779909086-r1" x="1390.8" y="434.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-17)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="459.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-18)">
+</text><text class="terminal-2779909086-r1" x="0" y="483.6" textLength="1073.6" clip-path="url(#terminal-2779909086-line-19)">I&#x27;ll&#160;look&#160;up&#160;the&#160;HANA&#160;databases&#160;to&#160;find&#160;SID&#160;HDD,&#160;and&#160;also&#160;list&#160;the&#160;clusters&#160;in&#160;parallel.</text><text class="terminal-2779909086-r1" x="1390.8" y="483.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-19)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="508" textLength="12.2" clip-path="url(#terminal-2779909086-line-20)">
+</text><text class="terminal-2779909086-r4" x="0" y="532.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-21)">·</text><text class="terminal-2779909086-r2" x="24.4" y="532.4" textLength="378.2" clip-path="url(#terminal-2779909086-line-21)">Trento__Database_list_databases</text><text class="terminal-2779909086-r1" x="1390.8" y="532.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-21)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="556.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-22)">
+</text><text class="terminal-2779909086-r1" x="0" y="581.2" textLength="683.2" clip-path="url(#terminal-2779909086-line-23)">HTTP&#160;GET&#160;https://demo.trento-project.io/api/v1/databases</text><text class="terminal-2779909086-r1" x="1390.8" y="581.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-23)">
+</text><text class="terminal-2779909086-r1" x="0" y="605.6" textLength="134.2" clip-path="url(#terminal-2779909086-line-24)">Status:&#160;200</text><text class="terminal-2779909086-r1" x="1390.8" y="605.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-24)">
+</text><text class="terminal-2779909086-r1" x="0" y="630" textLength="109.8" clip-path="url(#terminal-2779909086-line-25)">Response:</text><text class="terminal-2779909086-r1" x="1390.8" y="630" textLength="12.2" clip-path="url(#terminal-2779909086-line-25)">
+</text><text class="terminal-2779909086-r1" x="0" y="654.4" textLength="1366.4" clip-path="url(#terminal-2779909086-line-26)">[{&quot;id&quot;:&quot;b7926d18-1963-5251-918c-3d659625b48b&quot;,&quot;tags&quot;:[],&quot;inserted_at&quot;:&quot;2026-03-25T09:49:30.720747Z&quot;,&quot;updated_at…</text><text class="terminal-2779909086-r1" x="1390.8" y="654.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-26)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="678.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-27)">
+</text><text class="terminal-2779909086-r4" x="0" y="703.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-28)">·</text><text class="terminal-2779909086-r2" x="24.4" y="703.2" textLength="244" clip-path="url(#terminal-2779909086-line-28)">Trento__Cluster_list</text><text class="terminal-2779909086-r1" x="1390.8" y="703.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-28)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="727.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-29)">
+</text><text class="terminal-2779909086-r1" x="0" y="752" textLength="671" clip-path="url(#terminal-2779909086-line-30)">HTTP&#160;GET&#160;https://demo.trento-project.io/api/v2/clusters</text><text class="terminal-2779909086-r1" x="1390.8" y="752" textLength="12.2" clip-path="url(#terminal-2779909086-line-30)">
+</text><text class="terminal-2779909086-r1" x="0" y="776.4" textLength="134.2" clip-path="url(#terminal-2779909086-line-31)">Status:&#160;200</text><text class="terminal-2779909086-r1" x="1390.8" y="776.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-31)">
+</text><text class="terminal-2779909086-r1" x="0" y="800.8" textLength="109.8" clip-path="url(#terminal-2779909086-line-32)">Response:</text><text class="terminal-2779909086-r1" x="1390.8" y="800.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-32)">
+</text><text class="terminal-2779909086-r1" x="0" y="825.2" textLength="1366.4" clip-path="url(#terminal-2779909086-line-33)">[{&quot;id&quot;:&quot;6bd7ec60-8cb1-5c6b-a892-29e1fd2f8380&quot;,&quot;name&quot;:&quot;drbd_cluster&quot;,&quot;type&quot;:&quot;unknown&quot;,&quot;state&quot;:&quot;S_IDLE&quot;,&quot;tags&quot;:[]…</text><text class="terminal-2779909086-r1" x="1390.8" y="825.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-33)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="849.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-34)">
+</text><text class="terminal-2779909086-r1" x="0" y="874" textLength="1098" clip-path="url(#terminal-2779909086-line-35)">&#160;&#160;I&#x27;ll&#160;look&#160;up&#160;the&#160;HANA&#160;databases&#160;to&#160;find&#160;SID&#160;HDD,&#160;and&#160;also&#160;list&#160;the&#160;clusters&#160;in&#160;parallel.</text><text class="terminal-2779909086-r1" x="1390.8" y="874" textLength="12.2" clip-path="url(#terminal-2779909086-line-35)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="898.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-36)">
+</text><text class="terminal-2779909086-r1" x="0" y="922.8" textLength="1329.8" clip-path="url(#terminal-2779909086-line-37)">I&#160;found&#160;SID&#160;HDD&#160;and&#160;its&#160;cluster&#160;(hana_cluster_1,&#160;ID&#160;7965f822-0254-5858-abca-f6e8b4c27714).&#160;Now&#160;let&#160;me&#160;get&#160;the</text><text class="terminal-2779909086-r1" x="1390.8" y="922.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-37)">
+</text><text class="terminal-2779909086-r1" x="0" y="947.2" textLength="500.2" clip-path="url(#terminal-2779909086-line-38)">&#160;&#160;last&#160;checks&#160;execution&#160;for&#160;that&#160;cluster.</text><text class="terminal-2779909086-r1" x="1390.8" y="947.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-38)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="971.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-39)">
+</text><text class="terminal-2779909086-r4" x="0" y="996" textLength="12.2" clip-path="url(#terminal-2779909086-line-40)">·</text><text class="terminal-2779909086-r2" x="24.4" y="996" textLength="268.4" clip-path="url(#terminal-2779909086-line-40)">Trento__Execution_last</text><text class="terminal-2779909086-r5" x="305" y="996" textLength="244" clip-path="url(#terminal-2779909086-line-40)">(id=7965f822-0254...</text><text class="terminal-2779909086-r1" x="1390.8" y="996" textLength="12.2" clip-path="url(#terminal-2779909086-line-40)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="1020.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-41)">
+</text><text class="terminal-2779909086-r1" x="0" y="1044.8" textLength="97.6" clip-path="url(#terminal-2779909086-line-42)">HTTP&#160;GET</text><text class="terminal-2779909086-r1" x="1390.8" y="1044.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-42)">
+</text><text class="terminal-2779909086-r1" x="0" y="1069.2" textLength="1366.4" clip-path="url(#terminal-2779909086-line-43)">&#160;&#160;https://demo.trento-project.io/wanda/api/v2/checks/groups/7965f822-0254-5858-abca-f6e8b4c27714/executions/last</text><text class="terminal-2779909086-r1" x="1390.8" y="1069.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-43)">
+</text><text class="terminal-2779909086-r1" x="0" y="1093.6" textLength="134.2" clip-path="url(#terminal-2779909086-line-44)">Status:&#160;200</text><text class="terminal-2779909086-r1" x="1390.8" y="1093.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-44)">
+</text><text class="terminal-2779909086-r1" x="0" y="1118" textLength="109.8" clip-path="url(#terminal-2779909086-line-45)">Response:</text><text class="terminal-2779909086-r1" x="1390.8" y="1118" textLength="12.2" clip-path="url(#terminal-2779909086-line-45)">
+</text><text class="terminal-2779909086-r1" x="0" y="1142.4" textLength="1366.4" clip-path="url(#terminal-2779909086-line-46)">{&quot;timeout&quot;:[],&quot;status&quot;:&quot;completed&quot;,&quot;started_at&quot;:&quot;2026-12-15T14:45:01.471196Z&quot;,&quot;result&quot;:&quot;critical&quot;,&quot;group_id&quot;:&quot;7…</text><text class="terminal-2779909086-r1" x="1390.8" y="1142.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-46)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="1166.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-47)">
+</text><text class="terminal-2779909086-r1" x="0" y="1191.2" textLength="1354.2" clip-path="url(#terminal-2779909086-line-48)">&#160;&#160;I&#160;found&#160;SID&#160;HDD&#160;and&#160;its&#160;cluster&#160;(hana_cluster_1,&#160;ID&#160;7965f822-0254-5858-abca-f6e8b4c27714).&#160;Now&#160;let&#160;me&#160;get&#160;the</text><text class="terminal-2779909086-r1" x="1390.8" y="1191.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-48)">
+</text><text class="terminal-2779909086-r1" x="0" y="1215.6" textLength="524.6" clip-path="url(#terminal-2779909086-line-49)">&#160;&#160;&#160;&#160;last&#160;checks&#160;execution&#160;for&#160;that&#160;cluster.</text><text class="terminal-2779909086-r1" x="1390.8" y="1215.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-49)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="1240" textLength="12.2" clip-path="url(#terminal-2779909086-line-50)">
+</text><text class="terminal-2779909086-r1" x="0" y="1264.4" textLength="1305.4" clip-path="url(#terminal-2779909086-line-51)">**Short&#160;answer:**&#160;HANA&#160;system&#160;replication&#160;for&#160;SID&#160;HDD&#160;is&#160;failing&#160;because&#160;the&#160;sync&#160;between&#160;sites&#160;**NBG**&#160;and</text><text class="terminal-2779909086-r1" x="1390.8" y="1264.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-51)">
+</text><text class="terminal-2779909086-r1" x="0" y="1288.8" textLength="1329.8" clip-path="url(#terminal-2779909086-line-52)">&#160;&#160;**WDF**&#160;is&#160;broken&#160;—&#160;the&#160;cluster&#160;reports&#160;`secondary_sync_state&#160;=&#160;SFAIL`&#160;and&#160;site&#160;**NBG**&#160;in&#160;state&#160;**Failed**</text><text class="terminal-2779909086-r1" x="1390.8" y="1288.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-52)">
+</text><text class="terminal-2779909086-r1" x="0" y="1313.2" textLength="1293.2" clip-path="url(#terminal-2779909086-line-53)">&#160;&#160;(sr_health_state&#160;1).&#160;The&#160;cluster&#160;(hana_cluster_1,&#160;hana_scale-up,&#160;classic&#160;architecture&#160;on&#160;Azure)&#160;is&#160;stuck</text><text class="terminal-2779909086-r1" x="1390.8" y="1313.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-53)">
+</text><text class="terminal-2779909086-r1" x="0" y="1337.6" textLength="1366.4" clip-path="url(#terminal-2779909086-line-54)">&#160;&#160;mid-transition&#160;(`S_TRANSITION_ENGINE`):&#160;node&#160;**vmhdbdev02**&#160;(WDF)&#160;is&#160;promoted&#160;Primary&#160;and&#160;holds&#160;the&#160;virtual&#160;IP</text><text class="terminal-2779909086-r1" x="1390.8" y="1337.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-54)">
+</text><text class="terminal-2779909086-r1" x="0" y="1362" textLength="1354.2" clip-path="url(#terminal-2779909086-line-55)">&#160;&#160;10.100.1.13,&#160;while&#160;the&#160;SAPHana&#160;resource&#160;on&#160;**vmhdbdev01**&#160;(NBG)&#160;is&#160;**Stopped**&#160;(clone&#160;state&#160;UNDEFINED,&#160;master</text><text class="terminal-2779909086-r1" x="1390.8" y="1362" textLength="12.2" clip-path="url(#terminal-2779909086-line-55)">
+</text><text class="terminal-2779909086-r1" x="0" y="1386.4" textLength="1329.8" clip-path="url(#terminal-2779909086-line-56)">&#160;&#160;score&#160;−9000,&#160;roles&#160;collapsed&#160;to&#160;`1:P:master1::worker:`),&#160;so&#160;the&#160;NBG&#160;host&#160;no&#160;longer&#160;receives&#160;replication.&#160;No</text><text class="terminal-2779909086-r1" x="1390.8" y="1386.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-56)">
+</text><text class="terminal-2779909086-r1" x="0" y="1410.8" textLength="1354.2" clip-path="url(#terminal-2779909086-line-57)">&#160;&#160;data&#160;at&#160;the&#160;HDB&#160;level&#160;contradicts&#160;green&#160;instance&#160;health&#160;(both&#160;instances&#160;report&#160;green),&#160;but&#160;the&#160;collector&#160;data</text><text class="terminal-2779909086-r1" x="1390.8" y="1410.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-57)">
+</text><text class="terminal-2779909086-r1" x="0" y="1435.2" textLength="1183.4" clip-path="url(#terminal-2779909086-line-58)">&#160;&#160;from&#160;vmhdbdev01&#160;still&#160;claims&#160;&quot;Primary/ACTIVE&quot;,&#160;which&#160;is&#160;stale&#160;relative&#160;to&#160;the&#160;cluster&#160;takeover.</text><text class="terminal-2779909086-r1" x="1390.8" y="1435.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-58)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="1459.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-59)">
+</text><text class="terminal-2779909086-r1" x="0" y="1484" textLength="817.4" clip-path="url(#terminal-2779909086-line-60)">**Cluster&#160;hana_cluster_1&#160;(HDD,&#160;instance&#160;10,&#160;hana_scale_up,&#160;Azure)**</text><text class="terminal-2779909086-r1" x="1390.8" y="1484" textLength="12.2" clip-path="url(#terminal-2779909086-line-60)">
+</text><text class="terminal-2779909086-r1" x="0" y="1508.4" textLength="1268.8" clip-path="url(#terminal-2779909086-line-61)">-&#160;Overall&#160;health:&#160;**critical**&#160;—&#160;replication_health&#160;critical,&#160;checks_health&#160;critical,&#160;sbd_health&#160;passing</text><text class="terminal-2779909086-r1" x="1390.8" y="1508.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-61)">
+</text><text class="terminal-2779909086-r1" x="0" y="1532.8" textLength="1171.2" clip-path="url(#terminal-2779909086-line-62)">-&#160;Cluster&#160;state:&#160;`S_TRANSITION_ENGINE`,&#160;maintenance&#160;mode&#160;off,&#160;fencing&#160;external/sbd&#160;(SBD&#160;healthy)</text><text class="terminal-2779909086-r1" x="1390.8" y="1532.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-62)">
+</text><text class="terminal-2779909086-r1" x="0" y="1557.2" textLength="719.8" clip-path="url(#terminal-2779909086-line-63)">-&#160;SR&#160;mode:&#160;logreplay&#160;/&#160;sync,&#160;scenario&#160;performance_optimized</text><text class="terminal-2779909086-r1" x="1390.8" y="1557.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-63)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="1581.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-64)">
+</text><text class="terminal-2779909086-r1" x="0" y="1606" textLength="378.2" clip-path="url(#terminal-2779909086-line-65)">**Both&#160;sites&#160;and&#160;their&#160;states**</text><text class="terminal-2779909086-r1" x="1390.8" y="1606" textLength="12.2" clip-path="url(#terminal-2779909086-line-65)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="1630.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-66)">
+</text><text class="terminal-2779909086-r1" x="0" y="1654.8" textLength="1110.2" clip-path="url(#terminal-2779909086-line-67)">|&#160;Site&#160;|&#160;Host&#160;|&#160;Cluster&#160;hana_status&#160;|&#160;Clone&#160;state&#160;|&#160;Sync&#160;state&#160;|&#160;Master&#160;score&#160;|&#160;Resources&#160;|</text><text class="terminal-2779909086-r1" x="1390.8" y="1654.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-67)">
+</text><text class="terminal-2779909086-r1" x="0" y="1679.2" textLength="1110.2" clip-path="url(#terminal-2779909086-line-68)">|------|------|---------------------|-------------|------------|--------------|-----------|</text><text class="terminal-2779909086-r1" x="1390.8" y="1679.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-68)">
+</text><text class="terminal-2779909086-r1" x="0" y="1703.6" textLength="1342" clip-path="url(#terminal-2779909086-line-69)">|&#160;NBG&#160;(site&#160;1)&#160;|&#160;vmhdbdev01&#160;|&#160;**Failed**&#160;(site&#160;state:&#160;Failed,&#160;sr_health_state&#160;**1**)&#160;|&#160;UNDEFINED&#160;|&#160;**SFAIL**&#160;|</text><text class="terminal-2779909086-r1" x="1390.8" y="1703.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-69)">
+</text><text class="terminal-2779909086-r1" x="0" y="1728" textLength="866.2" clip-path="url(#terminal-2779909086-line-70)">&#160;&#160;−9000&#160;|&#160;rsc_SAPHana_HDD_HDB10&#160;**Stopped**;&#160;Topology&#160;started;&#160;no&#160;VIP&#160;|</text><text class="terminal-2779909086-r1" x="1390.8" y="1728" textLength="12.2" clip-path="url(#terminal-2779909086-line-70)">
+</text><text class="terminal-2779909086-r1" x="0" y="1752.4" textLength="1317.6" clip-path="url(#terminal-2779909086-line-71)">|&#160;WDF&#160;(site&#160;2)&#160;|&#160;vmhdbdev02&#160;|&#160;**Primary**&#160;(site&#160;state:&#160;Primary,&#160;sr_health_state&#160;4)&#160;|&#160;PROMOTED&#160;|&#160;PRIM&#160;|&#160;150&#160;|</text><text class="terminal-2779909086-r1" x="1390.8" y="1752.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-71)">
+</text><text class="terminal-2779909086-r1" x="0" y="1776.8" textLength="793" clip-path="url(#terminal-2779909086-line-72)">&#160;&#160;SAPHana&#160;Master;&#160;VIP&#160;10.100.1.13&#160;+&#160;azure-lb&#160;both&#160;active&#160;on&#160;WDF&#160;|</text><text class="terminal-2779909086-r1" x="1390.8" y="1776.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-72)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="1801.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-73)">
+</text><text class="terminal-2779909086-r1" x="0" y="1825.6" textLength="1098" clip-path="url(#terminal-2779909086-line-74)">**Last&#160;checks&#160;execution&#160;on&#160;that&#160;cluster&#160;(execution&#160;4057c1b9-4dbe-4193-ba05-ff13eef60ba0)**</text><text class="terminal-2779909086-r1" x="1390.8" y="1825.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-74)">
+</text><text class="terminal-2779909086-r1" x="0" y="1850" textLength="1354.2" clip-path="url(#terminal-2779909086-line-75)">-&#160;Ran&#160;on&#160;both&#160;agents&#160;(vmhdbdev01&#160;and&#160;vmhdbdev02)&#160;today,&#160;2026-12-15&#160;14:45:01–14:45:08&#160;UTC,&#160;status&#160;**completed**,</text><text class="terminal-2779909086-r1" x="1390.8" y="1850" textLength="12.2" clip-path="url(#terminal-2779909086-line-75)">
+</text><text class="terminal-2779909086-r1" x="0" y="1874.4" textLength="366" clip-path="url(#terminal-2779909086-line-76)">&#160;&#160;overall&#160;result:&#160;**critical**</text><text class="terminal-2779909086-r1" x="1390.8" y="1874.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-76)">
+</text><text class="terminal-2779909086-r1" x="0" y="1898.8" textLength="780.8" clip-path="url(#terminal-2779909086-line-77)">-&#160;48&#160;checks&#160;run&#160;per&#160;node:&#160;**31&#160;critical,&#160;16&#160;passing,&#160;1&#160;warning**</text><text class="terminal-2779909086-r1" x="1390.8" y="1898.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-77)">
+</text><text class="terminal-2779909086-r1" x="0" y="1923.2" textLength="439.2" clip-path="url(#terminal-2779909086-line-78)">-&#160;The&#160;most&#160;relevant&#160;&quot;real&quot;&#160;failures:</text><text class="terminal-2779909086-r1" x="1390.8" y="1923.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-78)">
+</text><text class="terminal-2779909086-r1" x="0" y="1947.6" textLength="1293.2" clip-path="url(#terminal-2779909086-line-79)">&#160;&#160;-&#160;C620DC&#160;(expected_votes)&#160;and&#160;D78671/6E9B82&#160;(two_node):&#160;corosync&#160;quorum&#160;parameters&#160;inconsistent&#160;with&#160;the</text><text class="terminal-2779909086-r1" x="1390.8" y="1947.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-79)">
+</text><text class="terminal-2779909086-r1" x="0" y="1972" textLength="219.6" clip-path="url(#terminal-2779909086-line-80)">&#160;&#160;&#160;&#160;cluster&#160;layout</text><text class="terminal-2779909086-r1" x="1390.8" y="1972" textLength="12.2" clip-path="url(#terminal-2779909086-line-80)">
+</text><text class="terminal-2779909086-r1" x="0" y="1996.4" textLength="1329.8" clip-path="url(#terminal-2779909086-line-81)">&#160;&#160;-&#160;AE0C69:&#160;PREFER_SITE_TAKEOVER&#160;not&#160;standard;&#160;AE0C68:&#160;DUPLICATE_PRIMARY_TIMEOUT&#160;non-default;&#160;AE0C6C:&#160;SAPHana</text><text class="terminal-2779909086-r1" x="1390.8" y="1996.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-81)">
+</text><text class="terminal-2779909086-r1" x="0" y="2020.8" textLength="512.4" clip-path="url(#terminal-2779909086-line-82)">&#160;&#160;&#160;&#160;meta&#160;priority&#160;not&#160;correctly&#160;configured</text><text class="terminal-2779909086-r1" x="1390.8" y="2020.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-82)">
+</text><text class="terminal-2779909086-r1" x="0" y="2045.2" textLength="1293.2" clip-path="url(#terminal-2779909086-line-83)">&#160;&#160;-&#160;553B8A:&#160;SAPHanaTopology&#160;monitor&#160;interval&#160;not&#160;correctly&#160;configured;&#160;481552&#160;(warning):&#160;HANA_CALL_TIMEOUT</text><text class="terminal-2779909086-r1" x="1390.8" y="2045.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-83)">
+</text><text class="terminal-2779909086-r1" x="0" y="2069.6" textLength="183" clip-path="url(#terminal-2779909086-line-84)">&#160;&#160;&#160;&#160;non-default</text><text class="terminal-2779909086-r1" x="1390.8" y="2069.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-84)">
+</text><text class="terminal-2779909086-r1" x="0" y="2094" textLength="1317.6" clip-path="url(#terminal-2779909086-line-85)">-&#160;Important&#160;caveat:&#160;most&#160;of&#160;the&#160;31&#160;critical&#160;checks&#160;failed&#160;*during&#160;expectation&#160;evaluation*&#160;with&#160;engine&#160;errors</text><text class="terminal-2779909086-r1" x="1390.8" y="2094" textLength="12.2" clip-path="url(#terminal-2779909086-line-85)">
+</text><text class="terminal-2779909086-r1" x="0" y="2118.4" textLength="1317.6" clip-path="url(#terminal-2779909086-line-86)">&#160;&#160;(&quot;Unknown&#160;property&#160;&#x27;master&#x27;/&#x27;clone&#x27;/&#x27;primitive&#x27;&quot;,&#160;&quot;Function&#160;not&#160;found:&#160;find&quot;,&#160;&quot;Data&#160;type&#160;incorrect:&#160;string</text><text class="terminal-2779909086-r1" x="1390.8" y="2118.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-86)">
+</text><text class="terminal-2779909086-r1" x="0" y="2142.8" textLength="1317.6" clip-path="url(#terminal-2779909086-line-87)">&#160;&#160;(expecting&#160;i64)&quot;)&#160;—&#160;those&#160;are&#160;check-evaluation&#160;failures,&#160;not&#160;confirmed&#160;cluster&#160;misconfigurations,&#160;so&#160;don&#x27;t</text><text class="terminal-2779909086-r1" x="1390.8" y="2142.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-87)">
+</text><text class="terminal-2779909086-r1" x="0" y="2167.2" textLength="390.4" clip-path="url(#terminal-2779909086-line-88)">&#160;&#160;treat&#160;them&#160;all&#160;as&#160;real&#160;faults.</text><text class="terminal-2779909086-r1" x="1390.8" y="2167.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-88)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="2191.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-89)">
+</text><text class="terminal-2779909086-r1" x="0" y="2216" textLength="1305.4" clip-path="url(#terminal-2779909086-line-90)">**Recommended&#160;next&#160;steps:**&#160;verify&#160;the&#160;takeover&#160;on&#160;the&#160;cluster&#160;(`crm&#160;status`&#160;transition&#160;state),&#160;inspect&#160;why</text><text class="terminal-2779909086-r1" x="1390.8" y="2216" textLength="12.2" clip-path="url(#terminal-2779909086-line-90)">
+</text><text class="terminal-2779909086-r1" x="0" y="2240.4" textLength="1281" clip-path="url(#terminal-2779909086-line-91)">&#160;&#160;vmhdbdev01&#x27;s&#160;DB&#160;resource&#160;was&#160;stopped,&#160;take&#160;a&#160;consistent&#160;backup&#160;on&#160;the&#160;current&#160;primary&#160;(vmhdbdev02/WDF),</text><text class="terminal-2779909086-r1" x="1390.8" y="2240.4" textLength="12.2" clip-path="url(#terminal-2779909086-line-91)">
+</text><text class="terminal-2779909086-r1" x="0" y="2264.8" textLength="1366.4" clip-path="url(#terminal-2779909086-line-92)">&#160;&#160;re-register&#160;the&#160;NBG&#160;site&#160;as&#160;secondary,&#160;and&#160;confirm&#160;`SOK`&#160;sync&#160;state.&#160;If&#160;you&#160;want,&#160;I&#160;can&#160;trigger&#160;a&#160;fresh&#160;checks</text><text class="terminal-2779909086-r1" x="1390.8" y="2264.8" textLength="12.2" clip-path="url(#terminal-2779909086-line-92)">
+</text><text class="terminal-2779909086-r1" x="0" y="2289.2" textLength="719.8" clip-path="url(#terminal-2779909086-line-93)">&#160;&#160;execution&#160;on&#160;this&#160;cluster&#160;—&#160;just&#160;confirm&#160;and&#160;I&#x27;ll&#160;run&#160;it.</text><text class="terminal-2779909086-r1" x="1390.8" y="2289.2" textLength="12.2" clip-path="url(#terminal-2779909086-line-93)">
+</text><text class="terminal-2779909086-r1" x="1390.8" y="2313.6" textLength="12.2" clip-path="url(#terminal-2779909086-line-94)">
+</text>
+    </g>
+    </g>
+</svg>

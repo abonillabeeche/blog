@@ -19,6 +19,9 @@ images: ["og.jpg"]
 - kit also runs on macOS. On a Mac, the documentation, Rancher, Liz and Multi-Linux Manager servers run locally, and kit starts the systemd, snapper and SUSEConnect servers on the SLES server over SSH (step 10).
 - kit 0.107 cannot connect to the current SUSE Observability MCP server (`unsupported protocol version: "2026-07-28"`). Its setup is below; kit 0.148.1, the newest release, fails too. Use a different MCP client for that one until kit catches up.
 
+> [!IMPORTANT] Update, 2026-12-15: Trento and kit-lab
+> This post does not cover the Trento MCP server for SAP landscapes. It now has its own step-by-step post: [Ask Trento about your SAP landscape in plain English](/posts/trento-mcp-server-sap-sles-16-kit/). It includes the two settings kit needs for it (`STATELESS=true` on the server, `noOAuth: true` in kit). To run all of these setups with one short command, see [kit-lab: one command for all my MCP servers](/posts/kit-lab-one-command-for-mcp-servers/).
+
 This post is a command reference. Each section adds one MCP server to the same VM, with the exact files I used and the output of a real run. Replace the `<placeholders>` with your own values.
 
 ## What you need
@@ -972,3 +975,8 @@ Delete the Rancher API key, the `demo-agent` and `mcp-agent` users, and `~/.conf
 - Safety comes from the account behind each server, not from the model. Every refused request in this post was refused by polkit, Rancher RBAC or Multi-Linux Manager.
 - Agents can call other agents. Through `liz-mcp`, kit hands Rancher work to Liz, and Liz's own confirmation step still guards every change.
 - A 64k-context local model works for focused servers (systemd, docs, Rancher, Multi-Linux Manager) when the system prompt tells it to filter. Large tool sets such as Observability need more context.
+
+Related posts:
+
+- [Ask Trento about your SAP landscape in plain English](/posts/trento-mcp-server-sap-sles-16-kit/): the Trento MCP server as a systemd service on SLES, with kit.
+- [kit-lab: one command for all my MCP servers](/posts/kit-lab-one-command-for-mcp-servers/): the wrapper I use to run every setup in this post from a Mac.
