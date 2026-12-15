@@ -32,6 +32,17 @@ account impersonating someone.
 
 Rancher Audit Trail is our answer to that, and this post covers what it does, how far we pushed it, and what it costs.
 
+## Watch a two-minute tour
+
+> [!IMPORTANT] Update, 2026-12-14
+> Rancher Audit Trail is now a tech preview in Rancher Prime. You can try it as an experimental feature through the
+> Early Adopter Program; ask your account team.
+
+This video follows one virtual machine through the Activity page, the event detail with its field-level diff, the
+surrounding activity replayed from the archive, and the Collectors, Busiest sources and Investigations pages.
+
+{{< video src="rancher-audit-trail-intro.mp4" poster="rancher-audit-trail-intro-poster.jpg" captions="rancher-audit-trail-intro.en.vtt" title="Introducing Rancher Audit Trail (2 min 13 s)" >}}
+
 ## Project Tally
 
 Internally the project is called **Tally**, after tally marks: four strokes and a fifth across them, the oldest

@@ -1,0 +1,18 @@
+{{- /*
+  Self-hosted video from the page bundle.
+  Usage: {{< video src="clip.mp4" poster="clip-poster.jpg" captions="clip.en.vtt" title="What the video shows" >}}
+*/ -}}
+{{- $src := .Page.Resources.Get (.Get "src") -}}
+{{- if not $src }}{{ errorf "video shortcode: %q not found in %s" (.Get "src") .Page.File.Path }}{{ end -}}
+{{- $poster := "" }}{{ with .Get "poster" }}{{ with $.Page.Resources.Get . }}{{ $poster = .RelPermalink }}{{ end }}{{ end -}}
+{{- $title := .Get "title" -}}
+<figure class="post-video">
+  <video controls preload="metadata" playsinline{{ with $poster }} poster="{{ . }}"{{ end }}{{ with $title }} aria-label="{{ . }}"{{ end }}>
+    <source src="{{ $src.RelPermalink }}" type="video/mp4">
+    {{- with .Get "captions" }}{{ with $.Page.Resources.Get . }}
+    <track kind="captions" src="{{ .RelPermalink }}" srclang="en" label="English">
+    {{- end }}{{ end }}
+    <a href="{{ $src.RelPermalink }}">Download the video</a>
+  </video>
+  {{- with $title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

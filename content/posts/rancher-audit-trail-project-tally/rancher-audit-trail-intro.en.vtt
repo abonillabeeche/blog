@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:16.870
+Meet the new Rancher Audit Trail! Every change on every cluster becomes a clear sentence: who did it, what changed, and what happened right after. It is new in Rancher Prime, and you can try it today as an experimental feature in the Early Adopter Program.
+
+00:00:16.870 --> 00:00:25.610
+The Activity page turns audit logs from Rancher and every cluster into readable sentences, saying who did what, to which object, and where.
+
+00:00:25.610 --> 00:00:30.260
+Every filter is kept in the address, so you can share a view in a ticket.
+
+00:00:30.260 --> 00:00:34.150
+And each person sees only what their Rancher roles allow.
+
+00:00:34.150 --> 00:00:39.670
+Let's follow one virtual machine, demo-app, on the far-edge cluster.
+
+00:00:39.670 --> 00:00:47.740
+It was created, resized, and restarted, each time by admin. Open the resize to see the whole event.
+
+00:00:47.740 --> 00:00:56.240
+Who is the real Rancher user, not the service account that the cluster saw. Logged by shows that Rancher and the cluster both recorded this request.
+
+00:00:56.240 --> 00:01:04.660
+What changed shows each field before and after. The virtual machine now has two CPU cores instead of one, and twice the memory.
+
+00:01:04.660 --> 00:01:11.990
+Below are the original records. Find in archive points to their copy in a write-once S3 archive.
+
+00:01:11.990 --> 00:01:20.940
+Now trace further. Show surrounding activity loads everything the archive holds for this cluster, thirty seconds before and after the event.
+
+00:01:20.940 --> 00:01:27.520
+The resize is in bold. Eight seconds later, admin restarted the virtual machine.
+
+00:01:27.520 --> 00:01:35.030
+Then KubeVirt reacts. Its controller deletes the old instance and its pod, and creates a new instance with the new size.
+
+00:01:35.030 --> 00:01:41.630
+The scheduler places the new pod. The archive kept every one of these records.
+
+00:01:41.630 --> 00:01:48.100
+Collectors shows whether every cluster still reports. A collector that goes quiet is marked stale.
+
+00:01:48.100 --> 00:01:57.040
+Busiest sources ranks the noisiest identities. Drop rules discard a controller's repeated writes, but never people's actions.
+
+00:01:57.040 --> 00:02:06.290
+For days older than the live ninety, an investigation replays them from the archive into the same Activity page.
+
+00:02:06.290 --> 00:02:13.070
+To try Rancher Audit Trail, ask your account team about the Early Adopter Program.

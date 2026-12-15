@@ -58,3 +58,8 @@
 }
 .post-issue-link a:hover { color: var(--primary); border-color: var(--primary); }
 @media (max-width: 600px) { .post-issue-link { margin-left: 0; margin-top: 6px; flex-basis: 100%; } }
+
+/* Self-hosted video (layouts/_shortcodes/video.html) */
+.post-video { margin: 1.5rem 0; }
+.post-video video { width: 100%; height: auto; border-radius: 8px; background: #000; }
+.post-video figcaption { text-align: center; font-size: 0.9em; opacity: 0.8; margin-top: 0.4rem; }
