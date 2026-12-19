@@ -30,6 +30,12 @@ images: ["og.jpg"]
   tests (power loss, reset, pause, backup freeze, live migration) on KubeVirt and on plain
   QEMU/KVM. Release 2.5.6 passed 254 checks with 0 driver failures, and 0 of 139,879
   confirmed writes were lost.
+- **Update, 2026-12-18: tested on all six supported Windows versions.** Server 2016, 2019,
+  2022 and 2025 and Windows 10 and 11 each passed all 50 checks after upgrading to the
+  published 2.5.6 drivers (Server 2022 after adding the QEMU guest agent), with 0 of
+  173,076 confirmed writes lost. With the Community ISO,
+  Server 2016 needs test-signing mode. See
+  [Results on every Windows version](#results-on-every-windows-version).
 
 Windows VMs on SUSE Virtualization (Harvester) use VMDP for their virtio disk, SCSI and
 network devices. In December I compared VMDP with the upstream `viostor` driver from the
@@ -187,12 +193,68 @@ What the numbers mean:
 > benchmark the I/O thread setting before you use it.
 
 
+## Results on every Windows version
+
+> [!IMPORTANT] Update, 2026-12-18
+> I have now tested the published 2.5.6 drivers on all six Windows versions they support.
+
+I built cloud-init-ready images for Windows Server 2016 and 2019 and for Windows 10 and 11,
+and reused existing images for Server 2022 and 2025. Each version got its own VM, all on the
+same SUSE Virtualization host and running at the same time. Each VM started with the drivers
+its image already had, and then:
+
+1. installed the three 2.5.6 drivers from the published Community ISO, from the folder for
+   that Windows version, and restarted;
+2. checked that the new driver versions were loaded and that no device reported a problem;
+3. ran the checks inside Windows: disk identity, safe answer sizes, size and sector layout,
+   thin provisioning, write cache, trim, data integrity and bus reset;
+4. ran a power loss, a hard reset, a pause and two backup freezes, each followed by the
+   confirmed-writes check, `chkdsk`, the event log check and a crash check.
+
+| Windows version | VM firmware | Drivers before the upgrade | Checks | Confirmed writes checked |
+|---|---|---|---|---|
+| Server 2016 | BIOS | VMDP 2.5.5 | 50 passed, 0 failed | 11,356, none lost |
+| Server 2019 | UEFI with Secure Boot | VMDP 2.5.5 | 50 passed, 0 failed | 28,424, none lost |
+| Server 2022 | BIOS | virtio-win (upstream) | 50 passed, 0 failed | 68,381, none lost |
+| Server 2025 | BIOS | VMDP 2.5.5 | 50 passed, 0 failed | 26,592, none lost |
+| Windows 10 22H2 | BIOS | VMDP 2.5.5 | 50 passed, 0 failed | 10,879, none lost |
+| Windows 11 24H2 | UEFI with Secure Boot and TPM | VMDP 2.5.5 | 50 passed, 0 failed | 27,444, none lost |
+
+Every version skipped one check: the failed write-through write test needs a disk that fails
+on purpose, and only the QEMU/KVM runner can create one. Driver Verifier was off for these
+runs.
+
+What these runs showed:
+
+- **2.5.6 fixes real problems on Server 2016.** Before the upgrade, the VMDP 2.5.5 drivers
+  for Server 2016 failed 18 of the 22 disk identity and answer-size checks. Both test disks
+  reported the same identifier, and Windows logged event 158, "Disk 2 has the same disk
+  identifiers as one or more disks connected to the system". With 2.5.6, all 22 checks pass.
+- **Server 2016 needs two extra steps with the Community ISO.** In the Community package,
+  the Server 2016 drivers carry only SUSE's signature, not a Microsoft one, as the ISO's
+  README says. `pnputil` refused them on a fresh Server 2016 until I turned on test-signing
+  mode (`bcdedit /set testsigning on`, then a restart) and added SUSE's signing certificate
+  to the machine's Trusted Publishers certificate store. On Windows 10, 11 and Server
+  2019 to 2025 the Community drivers are also signed by Microsoft and install directly.
+- **Server 2022 needed a guest agent for the backup freeze.** Its image had the upstream
+  virtio-win drivers and no QEMU guest agent, the Windows service that the backup freeze
+  goes through. After I installed the agent from the VMDP 2.5.6 ISO, both freezes passed
+  (no writes while frozen, 35,989 confirmed writes checked afterwards).
+- **On Server 2016 and 2019 the bus reset test does not reset anything.** On these two
+  versions, every reset request the test sends comes back as "invalid function", so the
+  test only shows that the disk keeps working under load. On Windows 10, 11 and Server 2022
+  and 2025, all 10 resets were accepted. For Server 2019 the refusal comes from Windows:
+  Windows 10 accepts the resets with the identical driver file. Server 2016 has its own
+  driver build, so its case is still open.
+- **Older Windows versions needed three small test suite fixes, and no driver fixes.** The
+  OpenSSH server on Server 2019 drops double quotes from remote commands, DiskSpd 2.3 does
+  not start on Server 2016 (version 2.2 does), and Windows PowerShell on Server 2016 did not
+  see a drive letter the test had just created.
+
 ## What's next
 
-I tested release 2.5.6 on Windows Server 2025 for this post. Next, I am building
-cloud-init-ready images for Windows Server 2016, 2019 and 2022 and for Windows 10 and 11,
-and will run the full test suite on each of them, plus more benchmark data. I will update this
-post with those results.
+More benchmark data: the comparison above is on Server 2025. I will add 2.5.5 vs 2.5.6
+numbers for the other Windows versions to this post.
 
 ## Thanks
 
